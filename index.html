@@ -305,6 +305,8 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 .fxout{background:var(--ink);color:var(--bg);border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:240px}
 .fxout small{opacity:.7;font-size:14px}.fxout b{font-size:clamp(38px,6vw,56px);line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fxout p{opacity:.75;font-size:14px}
+.fxrow{display:flex;gap:8px;align-items:center}.fxrow .btn{flex:none;min-height:48px}
+.fxst{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--sub)}.fxst i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line)}.fxst.live i{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}.fxst.man i{background:#f5a524}
 .fxin label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:0 0 6px}
 .big{font-size:28px!important;font-weight:700;min-height:60px!important}
 .price{margin-top:22px;display:grid;gap:2px}
@@ -313,7 +315,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 @media(max-width:700px){.fx{grid-template-columns:1fr}.fxout{min-height:0;gap:14px}}
 </style>
 <div class="wrap sec" id="fx">
-  <header><h2>환율·가격 계산기</h2><p class="sub">빠른 감각은 <b>위안 × 200</b>. 정확한 값은 기준 환율을 바꿔서 계산.</p></header>
+  <header><h2>환율·가격 계산기</h2><p class="sub">오늘 환율을 자동으로 불러와 계산. 머릿속 빠른 감각은 <b>위안 × 200</b>.</p></header>
   <div class="fx">
     <div class="box fxin">
       <div class="row" style="margin-bottom:14px"><button class="chip" id="dirB" aria-pressed="false">위안 → 원</button></div>
@@ -321,8 +323,9 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
       <input class="inp big" id="fxA" type="number" inputmode="decimal" value="100" min="0">
       <div class="row" style="margin-top:10px" id="fxQ"></div>
       <label for="fxR" style="margin-top:16px">기준 환율 (1위안 = ?원)</label>
-      <input class="inp" id="fxR" type="number" inputmode="decimal" value="200" step="0.1">
-      <p class="tiny" style="margin-top:6px">2026년 하반기 시세는 대략 200~206원. 실제 결제는 카드사 수수료 별도.</p>
+      <div class="fxrow"><input class="inp" id="fxR" type="number" inputmode="decimal" value="200" step="0.01"><button class="btn sm" id="fxAuto" hidden>자동 환율로</button></div>
+      <p class="fxst" id="fxSt"><i></i><span>환율 불러오는 중</span></p>
+      <p class="tiny" style="margin-top:4px">직접 고치면 그 값으로 계산·저장. 실제 결제는 카드사 수수료 별도.</p>
     </div>
     <div class="fxout"><small id="fxS">100위안은</small><b id="fxO">20,000원</b><p id="fxH"></p></div>
   </div>
@@ -671,15 +674,34 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-card]');if
 /* ---------- 환율 ---------- */
 let rev=false;
 const PRICE=[['생수 한 병',2,4],['지하철 1회',3,7],['길거리 꼬치·간식',5,15],['로컬 국수 한 그릇',15,30],['커피 한 잔 (체인점)',15,35],['디디 시내 15분',20,35],['훠궈 1인',90,150],['베이징 오리구이 1인',150,250]];
+const wonR=w=>w<10000?fmt(Math.round(w/100)*100)+'원':(w/10000).toFixed(1).replace(/\.0$/,'')+'만 원';
 function fxR(){const a=+$('#fxA').value||0,r=+$('#fxR').value||200;
   $('#dirB').textContent=rev?'원 → 위안':'위안 → 원';$('#fxL').textContent=rev?'금액 (원)':'금액 (위안)';
   if(!rev){$('#fxS').textContent=`${a.toLocaleString('ko-KR')}위안은`;$('#fxO').textContent=fmt(a*r)+'원';$('#fxH').textContent=`빠른 계산: ${a.toLocaleString('ko-KR')} × 200 ≈ ${fmt(a*200)}원`}
   else{$('#fxS').textContent=`${fmt(a)}원은`;$('#fxO').textContent=(a/r).toLocaleString('ko-KR',{maximumFractionDigits:1})+'위안';$('#fxH').textContent=`빠른 계산: 원 ÷ 200 · 만 원 ≈ 50위안`}
   $('#fxQ').innerHTML=(rev?[10000,50000,100000,300000]:[10,50,100,500]).map(v=>`<button class="chip" data-v="${v}">${rev?fmt(v)+'원':'¥'+v}</button>`).join('');
-  $('#price').innerHTML=PRICE.map(([n,lo,hi])=>`<div class="pr"><b style="font-weight:500">${n}</b><span>¥${lo}–${hi}</span><span>${(lo*r/10000).toFixed(1)}–${(hi*r/10000).toFixed(1)}만 원</span></div>`).join('')}
+  $('#price').innerHTML=PRICE.map(([n,lo,hi])=>`<div class="pr"><b style="font-weight:500">${n}</b><span>¥${lo}–${hi}</span><span>${wonR(lo*r)}–${wonR(hi*r)}</span></div>`).join('')}
 $('#fxA').addEventListener('input',fxR);$('#fxR').addEventListener('input',fxR);
 $('#dirB').addEventListener('click',()=>{rev=!rev;$('#fxA').value=rev?20000:100;fxR()});
 $('#fxQ').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){$('#fxA').value=b.dataset.v;fxR()}});
+/* 자동 환율 */
+let fxAuto=null,fxMan=LS.get('fxman',null);
+function fxStat(){const st=$('#fxSt'),t=st.querySelector('span');st.className='fxst';
+  if(fxMan!==null){st.classList.add('man');t.textContent=fxAuto?`직접 입력한 환율 사용 중 · 자동 환율은 ${fxAuto.r.toFixed(2)}원`:'직접 입력한 환율 사용 중';$('#fxAuto').hidden=!fxAuto;return}
+  $('#fxAuto').hidden=true;
+  if(fxAuto){st.classList.add('live');t.textContent=`자동 환율 · ${fxAuto.d} 기준 시장 환율`}else t.textContent='자동 환율을 불러오지 못해 1위안 = 200원으로 계산 중'}
+async function fxLoad(){const src=[
+  async()=>{const j=await (await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json',{cache:'no-store'})).json();return {r:j.cny.krw,d:j.date}},
+  async()=>{const j=await (await fetch('https://latest.currency-api.pages.dev/v1/currencies/cny.json')).json();return {r:j.cny.krw,d:j.date}},
+  async()=>{const j=await (await fetch('https://open.er-api.com/v6/latest/CNY')).json();return {r:j.rates.KRW,d:new Date(j.time_last_update_unix*1000).toLocaleDateString('sv-SE')}}];
+  for(const f of src){try{const v=await f();if(v.r>50&&v.r<1000){fxAuto=v;break}}catch(e){}}
+  if(fxMan===null)$('#fxR').value=fxAuto?fxAuto.r.toFixed(2):200;
+  fxStat();fxR()}
+if(fxMan!==null)$('#fxR').value=fxMan;
+$('#fxR').addEventListener('input',()=>{const v=+$('#fxR').value;if(v>0){fxMan=v;LS.set('fxman',v)}fxStat()});
+$('#fxAuto').addEventListener('click',()=>{fxMan=null;try{localStorage.removeItem('cn1-fxman')}catch(e){}$('#fxR').value=fxAuto?fxAuto.r.toFixed(2):200;fxStat();fxR()});
+fxStat();fxLoad();
+
 
 /* ---------- 맛집 데이터 ---------- */
 const CITY={bj:'베이징',sh:'상하이',cd:'청두',xa:'시안'};
