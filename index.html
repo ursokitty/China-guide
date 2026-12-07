@@ -333,6 +333,31 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
     </div>
     <div class="fxout"><small id="fxS">100위안은</small><b id="fxO">20,000원</b><p id="fxH"></p></div>
   </div>
+  <style>
+  .tip{margin-top:16px;border-radius:24px;background:var(--redbg);padding:clamp(20px,3vw,28px)}
+  .tip h3{font-size:20px}.tip>p{margin-top:6px;color:var(--ink);opacity:.8}
+  .how{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 18px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+  .how span{background:var(--card);border-radius:12px;padding:8px 12px;white-space:nowrap}.how i{font-style:normal;color:var(--sub);font-weight:500;font-size:15px}
+  .ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .ex div{background:var(--card);border-radius:16px;padding:14px}
+  .ex b{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}.ex b small{font-size:15px;color:var(--sub);font-weight:600}
+  .ex span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+  @media(max-width:400px){.ex{grid-template-columns:1fr 1fr}.ex b{font-size:20px}.ex b small{display:block;margin-top:2px}}
+  </style>
+  <div class="tip">
+    <h3>위안화 계산 쉽게 하는 법</h3>
+    <p>가격표의 위안에 <b>× 200</b>을 하면 대략적인 원화 가격. 숫자를 두 배로 만든 뒤 0을 두 개 붙이면 끝.</p>
+    <div class="how"><span>¥35</span><i>두 배</i><span>70</span><i>0 두 개</i><span>7,000원</span></div>
+    <div class="ex">
+      <div><b>¥10 <small>≈ 2천 원</small></b><span>편의점 음료</span></div>
+      <div><b>¥25 <small>≈ 5천 원</small></b><span>국수 한 그릇</span></div>
+      <div><b>¥50 <small>≈ 1만 원</small></b><span>디디 시내 이동</span></div>
+      <div><b>¥100 <small>≈ 2만 원</small></b><span>훠궈 1인</span></div>
+      <div><b>¥200 <small>≈ 4만 원</small></b><span>오리구이 2인</span></div>
+      <div><b>¥500 <small>≈ 10만 원</small></b><span>호텔 1박</span></div>
+    </div>
+    <p class="tiny" style="margin-top:12px">반대로 원화를 위안으로 바꿀 땐 ÷ 200. 만 원이면 약 50위안. 실제 환율이 200원보다 조금 높으면 실제 가격도 조금 더 나온다.</p>
+  </div>
   <div class="price" id="price"></div>
   <p class="tiny" style="margin-top:8px">대도시 기준 대략적인 가격대. 지역·가게마다 다름.</p>
 </div>
