@@ -64,8 +64,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .itx b{display:block;font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.02em;opacity:0;transform:translateY(10px);transition:.45s cubic-bezier(.2,.8,.2,1)}
 .itx span{display:block;color:var(--sub);margin-top:6px;opacity:0;transition:.45s .1s}
 .paid .itx b,.paid .itx span{opacity:1;transform:none}
-.iapps{display:flex;gap:12px;height:56px}
-.iapps i{width:52px;height:52px;border-radius:15px;background:var(--fill);color:var(--red);font-style:normal;font-weight:800;font-size:22px;display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.6)}
+.iapps{display:flex;gap:8px;height:40px;flex-wrap:wrap;justify-content:center}
+.iapps i{height:38px;padding:0 14px;border-radius:99px;background:var(--fill);color:var(--ink);font-style:normal;font-weight:700;font-size:15px;display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.6)}
 .apps .iapps i{animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}
 .apps .iapps i:nth-child(2){animation-delay:.07s}.apps .iapps i:nth-child(3){animation-delay:.14s}.apps .iapps i:nth-child(4){animation-delay:.21s}.apps .iapps i:nth-child(5){animation-delay:.28s}
 @keyframes pop{to{opacity:1;transform:none}}
@@ -75,8 +75,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <div class="ist">
     <div class="ibox"><div class="qrw"><svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg><img class="qlogo" src="logo.png" alt=""><i class="qc a"></i><i class="qc b"></i><i class="qc c"></i><i class="qc d"></i><i class="scan"></i></div>
       <div class="okc"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
-    <div class="itx"><b class="zh">支付成功</b><span>중국은 스캔 한 번이면 끝</span></div>
-    <div class="iapps zh"><i>车</i><i>外</i><i>付</i><i>评</i><i>茶</i></div>
+    <div class="itx"><b>결제 완료</b><span>중국은 스캔 한 번이면 끝</span></div>
+    <div class="iapps"><i>택시</i><i>배달</i><i>결제</i><i>맛집</i><i>음료</i></div>
   </div>
   <button id="iskip">건너뛰기</button>
 </div>
@@ -136,10 +136,10 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .tile{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--fill);text-decoration:none;color:inherit;transition:transform .15s}
 .tile:active{transform:scale(.98)}
-.tile i{flex:none;width:44px;height:44px;border-radius:13px;background:var(--card);color:var(--red);font-style:normal;font-weight:800;font-size:21px;display:grid;place-items:center}
-.tile>span{display:block}.tile b{display:block;font-size:16px;color:var(--ink)}.tile b+span{font-size:13px;color:var(--sub);display:block;line-height:1.35}
+.tile{justify-content:space-between;min-height:84px}.tile::after{content:"";flex:none;width:8px;height:8px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.5}.tile:hover{background:color-mix(in srgb,var(--fill) 80%,var(--ink) 6%)}
+.tile>span{display:block}.tile b{display:block;font-size:17px;color:var(--ink);margin-bottom:3px}.tile b+span{font-size:13px;color:var(--sub);display:block;line-height:1.35}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 0 0}.hero .phone{display:none}.hero p{font-size:16px;margin-top:10px}.hero .row{margin-top:16px}}
-@media(max-width:600px){.phone{width:240px}.tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}.grp{margin-top:22px}}
+@media(max-width:600px){.phone{width:240px}.tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{padding:14px 14px 14px 16px;min-height:88px;align-items:flex-start}.tile::after{margin-top:8px}.grp{margin-top:22px}}
 </style>
 <div class="wrap">
   <div class="hero">
@@ -154,7 +154,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
       <em>이 주소로 가 주세요</em>
     </div></div>
   </div>
-  <div class="grp"><h2>현지에서 바로</h2><div class="tiles"><a class="tile" style="animation-delay:0.19s" href="#sim"><i class="zh">练</i><span><b>앱 연습</b><span>디디·메이투안·다중뎬핑</span></span></a><a class="tile" style="animation-delay:0.23s" href="#airport"><i class="zh">机</i><span><b>공항 택시</b><span>타는 곳과 뒷번호</span></span></a><a class="tile" style="animation-delay:0.27s" href="#show"><i class="zh">卡</i><span><b>보여주기 카드</b><span>큰 한자로 내밀기</span></span></a><a class="tile" style="animation-delay:0.31s" href="#talk"><i class="zh">声</i><span><b>발음 듣기</b><span>상황별 문장</span></span></a><a class="tile" style="animation-delay:0.35s" href="#fx"><i class="zh">¥</i><span><b>환율 계산기</b><span>위안 × 200</span></span></a></div></div><div class="grp"><h2>먹기</h2><div class="tiles"><a class="tile" style="animation-delay:0.39s" href="#restaurants"><i class="zh">食</i><span><b>도시별 맛집</b><span>베이징·상하이·청두·시안</span></span></a><a class="tile" style="animation-delay:0.43s" href="#snack"><i class="zh">饮</i><span><b>간식·음료</b><span>배달 메뉴와 음료 주문</span></span></a><a class="tile" style="animation-delay:0.47s" href="#dict"><i class="zh">字</i><span><b>메뉴 한자</b><span>辣·牛肉·炒</span></span></a><a class="tile" style="animation-delay:0.51s" href="#map"><i class="zh">图</i><span><b>맛집 지도</b><span>고덕지도 연결</span></span></a></div></div><div class="grp"><h2>출국 준비</h2><div class="tiles"><a class="tile" style="animation-delay:0.55s" href="#check"><i class="zh">备</i><span><b>체크리스트</b><span>결제·인터넷·앱</span></span></a><a class="tile" style="animation-delay:0.59s" href="#test"><i class="zh">测</i><span><b>성향 테스트</b><span>나에게 맞는 도시</span></span></a><a class="tile" style="animation-delay:0.63s" href="#plan"><i class="zh">程</i><span><b>일정 플래너</b><span>날짜별 계획</span></span></a></div></div><div class="grp"><h2>알아두기</h2><div class="tiles"><a class="tile" style="animation-delay:0.67s" href="#articles"><i class="zh">文</i><span><b>사회문화 해설</b><span>결제·실명제·좌표</span></span></a><a class="tile" style="animation-delay:0.71s" href="#cquiz"><i class="zh">问</i><span><b>문화 퀴즈</b><span>다섯 문제</span></span></a></div></div>
+  <div class="grp"><h2>현지에서 바로</h2><div class="tiles"><a class="tile" style="animation-delay:0.19s" href="#sim"><span><b>앱 연습</b><span>택시·배달·맛집 앱</span></span></a><a class="tile" style="animation-delay:0.23s" href="#airport"><span><b>공항 택시</b><span>타는 곳과 뒷번호</span></span></a><a class="tile" style="animation-delay:0.27s" href="#show"><span><b>보여주기 카드</b><span>큰 한자로 내밀기</span></span></a><a class="tile" style="animation-delay:0.31s" href="#talk"><span><b>발음 듣기</b><span>상황별 문장</span></span></a><a class="tile" style="animation-delay:0.35s" href="#fx"><span><b>환율 계산기</b><span>위안 × 200</span></span></a></div></div><div class="grp"><h2>먹기</h2><div class="tiles"><a class="tile" style="animation-delay:0.39s" href="#restaurants"><span><b>도시별 맛집</b><span>4개 도시 13곳</span></span></a><a class="tile" style="animation-delay:0.43s" href="#snack"><span><b>간식·음료</b><span>배달 메뉴와 음료 주문</span></span></a><a class="tile" style="animation-delay:0.47s" href="#dict"><span><b>메뉴 한자</b><span>메뉴판 읽는 법</span></span></a><a class="tile" style="animation-delay:0.51s" href="#map"><span><b>맛집 지도</b><span>고덕지도 연결</span></span></a></div></div><div class="grp"><h2>출국 준비</h2><div class="tiles"><a class="tile" style="animation-delay:0.55s" href="#check"><span><b>체크리스트</b><span>결제·인터넷·앱</span></span></a><a class="tile" style="animation-delay:0.59s" href="#test"><span><b>성향 테스트</b><span>나에게 맞는 도시</span></span></a><a class="tile" style="animation-delay:0.63s" href="#plan"><span><b>일정 플래너</b><span>날짜별 계획</span></span></a></div></div><div class="grp"><h2>알아두기</h2><div class="tiles"><a class="tile" style="animation-delay:0.67s" href="#articles"><span><b>사회문화 해설</b><span>결제·실명제·좌표</span></span></a><a class="tile" style="animation-delay:0.71s" href="#cquiz"><span><b>문화 퀴즈</b><span>다섯 문제</span></span></a></div></div>
 </div>
 </section>
 
@@ -260,7 +260,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .scard{position:relative;text-align:left;background:var(--fill);border:0;border-radius:18px;padding:16px 16px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.scard b{font-size:22px;line-height:1.3}.scard span{font-size:14px;color:var(--sub)}
+.scard b{font-size:18px;line-height:1.35}.scard span{font-size:15px;color:var(--sub)}
 .scard .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--sub);font-size:18px}
 .addf{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:14px}
 @media(max-width:600px){.addf{grid-template-columns:1fr}}
@@ -287,7 +287,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 <style>
 .phr{display:grid;gap:8px}
 .ph{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--fill)}
-.ph b{font-size:19px;display:block}.ph i{font-style:normal;font-size:14px;color:var(--red)}.ph span{display:block;font-size:14px;color:var(--sub)}
+.ph b{font-size:17px;display:block;margin-bottom:2px}.ph i{font-style:normal;font-size:13px;color:var(--red)}.ph span{display:block;font-size:15px}
 .rate{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
 </style>
 <div class="wrap sec" id="talk">
@@ -348,7 +348,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 .meta .hot{color:var(--red)}
 .menus{display:flex;flex-wrap:wrap;gap:6px}
 .mn{border:1px dashed var(--line);background:transparent;border-radius:10px;padding:6px 10px;text-align:left;font-size:14px}
-.mn b{font-size:16px}.mn span{color:var(--sub);font-size:12px;display:block}
+.mn b{font-size:15px}.mn span{color:var(--sub);font-size:12px;display:block}
 .stars{display:flex;gap:2px}.stars button{width:34px;height:34px;border:0;background:none;font-size:22px;color:var(--line);padding:0}.stars button.on{color:#f5a524}
 .memo{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--fill);padding:10px 12px;font-size:15px;resize:vertical}
 .rc .acts{display:flex;gap:6px;flex-wrap:wrap}
@@ -381,7 +381,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
   .ill{height:132px;border-radius:14px;display:grid;place-items:center;margin-bottom:4px}.ill svg{height:104px;width:auto;transition:transform .3s}.si:hover .ill svg{transform:rotate(-4deg) scale(1.05)}
   .si>*:not(.ill){margin-inline:4px}
   @media(max-width:600px){.ill{height:108px}.ill svg{height:86px}}
-  .si .br{font-size:13px;color:var(--sub)}.si b{font-size:22px;line-height:1.2}.si p{font-size:14px;color:var(--sub)}
+  .si .br{font-size:13px;color:var(--sub)}.si b{font-size:20px;line-height:1.25}.si p{font-size:14px;color:var(--sub)}
   .si .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
   .si .ft span{font-weight:700;white-space:nowrap}
   .si.pick{outline:2px solid var(--red)}
@@ -402,7 +402,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
         <div class="bld">
           <div class="opts">
             <h3>음료 주문 카드 만들기</h3>
-            <div><small>메뉴</small><select class="sel zh" id="bD"></select></div>
+            <div><small>메뉴</small><select class="sel" id="bD"></select></div>
             <div><small>사이즈</small><div class="row" id="bS"></div></div>
             <div><small>얼음 · 온도</small><div class="row" id="bI"></div></div>
             <div><small>당도</small><div class="row" id="bG"></div></div>
@@ -510,12 +510,12 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 .lead p{margin-top:12px;font-size:17px;color:var(--sub)}
 .arts{display:grid;gap:12px;margin-top:20px}
 .art{border-radius:22px;background:var(--fill);overflow:hidden}
-.art summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.art summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
 .art summary::-webkit-details-marker{display:none}
 .art summary .zh{font-size:30px;font-weight:800;color:var(--red);width:44px;text-align:center}
 .art summary h3{font-size:19px}.art summary p{font-size:14px;color:var(--sub);margin-top:2px}
 .art summary::after{content:"+";font-size:24px;color:var(--sub)}.art[open] summary::after{content:"−"}
-.art .in{padding:0 22px 22px 82px;display:grid;gap:10px;max-width:820px}
+.art .in{padding:0 22px 22px;display:grid;gap:10px;max-width:820px}
 .art .in li{margin-bottom:6px}.art ul{margin:0;padding-left:18px}
 @media(max-width:600px){.art .in{padding:0 18px 20px}.art summary{gap:12px;padding:18px}}
 .gcj{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
@@ -623,7 +623,7 @@ let sim='taxi',sst={i:0};
 function simR(){const S=SIMS[sim],st=S.steps[sst.i];
   $('#simApp').textContent=S.app;$('#simBody').innerHTML=st.r(sst);
   $('#gStep').textContent=`${sst.i+1} / ${S.steps.length}`;$('#gTitle').textContent=st.t;$('#gText').textContent=st.p;
-  $('#gWords').innerHTML=st.w.map(w=>`<div class="word"><b class="zh">${w.zh}</b><span>${w.py}<br>${w.ko}</span><button class="say" data-say="${w.zh}" aria-label="${w.zh} 듣기">${spk}</button></div>`).join('');
+  $('#gWords').innerHTML=st.w.map(w=>`<div class="word"><b class="zh" style="font-size:17px">${w.zh}</b><span><b style="font-size:15px;color:var(--ink)">${w.ko}</b><br>${w.py}</span><button class="say" data-say="${w.zh}" aria-label="${w.zh} 듣기">${spk}</button></div>`).join('');
   $('#gProg').innerHTML=S.steps.map((_,i)=>`<i class="${i<=sst.i?'on':''}"></i>`).join('')}
 $('#simBody').addEventListener('click',e=>{const a=e.target.closest('[data-a]');
   if(a){if(a.dataset.a==='add')sst.cart=(sst.cart||0)+1;if(a.dataset.a==='opt'){sst.opt=sst.opt||{};sst.opt[a.dataset.k]=!sst.opt[a.dataset.k]}simR();return}
@@ -634,7 +634,7 @@ $('#simReset').addEventListener('click',()=>{sst={i:0};simR()});
 /* ---------- 보여주기 카드 ---------- */
 const PRESET=[{zh:'请带我去这个地址',ko:'이 주소로 가 주세요',p:1},{zh:'请打表',ko:'미터기 켜 주세요',p:1},{zh:'我不会说中文，可以用翻译吗？',ko:'중국어를 못해요. 번역기 써도 될까요?',p:1},{zh:'不要辣，不要香菜',ko:'안 맵게, 고수 빼 주세요',p:1},{zh:'可以用支付宝吗？',ko:'알리페이 되나요?',p:1},{zh:'洗手间在哪儿？',ko:'화장실 어디예요?',p:1}];
 let myCards=LS.get('cards',[]);
-function cardsR(){$('#cardList').innerHTML=[...PRESET,...myCards].map((c,i)=>`<div class="scard" role="button" tabindex="0" data-c="${i}"><b class="zh">${esc(c.zh)}</b><span>${esc(c.ko||'')}</span>${c.p?'':`<button class="x" data-del="${i-PRESET.length}" aria-label="카드 삭제">×</button>`}</div>`).join('')}
+function cardsR(){$('#cardList').innerHTML=[...PRESET,...myCards].map((c,i)=>`<div class="scard" role="button" tabindex="0" data-c="${i}"><b>${esc(c.ko||c.zh)}</b><span class="zh">${esc(c.zh)}</span>${c.p?'':`<button class="x" data-del="${i-PRESET.length}" aria-label="카드 삭제">×</button>`}</div>`).join('')}
 let cur=null;
 function openFull(c){cur=c;$('#fullZh').textContent=c.zh;$('#fullKo').textContent=c.ko||'';$('#full').classList.remove('rot');$('#fullSave').style.display=[...PRESET,...myCards].some(x=>x.zh===c.zh)?'none':'';$('#full').classList.add('on');document.body.style.overflow='hidden';$('#fullX').focus()}
 function closeFull(){$('#full').classList.remove('on');document.body.style.overflow=''}
@@ -656,7 +656,7 @@ const PH={
 '긴급':[['救命！','jiùmìng!','도와주세요!'],['我迷路了','wǒ mílù le','길을 잃었어요'],['我的手机丢了','wǒ de shǒujī diū le','휴대폰을 잃어버렸어요'],['请帮我叫救护车','qǐng bāng wǒ jiào jiùhùchē','구급차 불러 주세요'],['附近有医院吗？','fùjìn yǒu yīyuàn ma?','근처에 병원 있어요?'],['我是韩国人','wǒ shì Hánguó rén','한국인이에요']]};
 let phc='택시';
 function phR(){$('#phTabs').innerHTML=Object.keys(PH).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===phc}">${k}</button>`).join('');
-  $('#phList').innerHTML=PH[phc].map(([z,p,k])=>`<div class="ph"><div><b class="zh">${z}</b><i>${p}</i><span>${k}</span></div><button class="btn sm" data-card="${z}|${k}">카드</button><button class="say" data-say="${z}" aria-label="듣기">${spk}</button></div>`).join('')+(phc==='긴급'?`<p class="tiny" style="padding:8px 4px">중국 긴급번호: 경찰 110 · 구급 120 · 화재 119. 주중국 한국대사관 영사콜센터는 외교부 영사콜센터(+82-2-3210-0404)로 연결.</p>`:'')}
+  $('#phList').innerHTML=PH[phc].map(([z,p,k])=>`<div class="ph"><div><b>${k}</b><span class="zh" style="color:var(--ink)">${z}</span><i>${p}</i></div><button class="btn sm" data-card="${z}|${k}">카드</button><button class="say" data-say="${z}" aria-label="듣기">${spk}</button></div>`).join('')+(phc==='긴급'?`<p class="tiny" style="padding:8px 4px">중국 긴급번호: 경찰 110 · 구급 120 · 화재 119. 주중국 한국대사관 영사콜센터는 외교부 영사콜센터(+82-2-3210-0404)로 연결.</p>`:'')}
 $('#phTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){phc=b.dataset.k;phR()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b)return;const [zh,ko]=b.dataset.card.split('|');openFull({zh,ko})});
 
@@ -677,19 +677,19 @@ $('#fxQ').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b
 const CITY={bj:'베이징',sh:'상하이',cd:'청두',xa:'시안'};
 const LMK={bj:{n:'천안문',lat:39.9055,lng:116.3976},sh:{n:'와이탄',lat:31.2400,lng:121.4900},cd:{n:'톈푸광장',lat:30.6570,lng:104.0657},xa:{n:'종루',lat:34.2611,lng:108.9423}};
 const R=[
-{id:'b1',c:'bj',zh:'四季民福烤鸭店',ko:'쓰지민푸 카오야 · 고궁점',area:'둥청구 · 고궁 동문 근처',type:'오리구이',p:160,s:0,lat:39.9142,lng:116.4036,m:[['北京烤鸭','베이징 오리구이'],['宫保鸡丁','궁바오 닭고기'],['麻酱烧饼','참깨 빵']],note:'저녁엔 대기 길어 앱 줄서기 추천'},
-{id:'b2',c:'bj',zh:'护国寺小吃',ko:'후궈쓰 샤오츠',area:'시청구 · 후궈쓰 거리',type:'면·간식',p:30,s:0,lat:39.9379,lng:116.3727,m:[['豆汁儿','더우즈 (발효 녹두음료)'],['驴打滚','찹쌀떡'],['炒肝','돼지간 볶음탕']],note:'베이징 전통 간식 한 번에 맛보기'},
-{id:'b3',c:'bj',zh:'姚记炒肝店',ko:'야오지 차오간',area:'시청구 · 고루(鼓楼) 앞',type:'면·간식',p:35,s:0,lat:39.9412,lng:116.3949,m:[['炒肝','차오간'],['包子','찐빵 만두'],['卤煮','루주 (내장 조림)']],note:'아침 식사로 인기'},
-{id:'b4',c:'bj',zh:'东来顺饭庄',ko:'둥라이순 · 왕푸징',area:'둥청구 · 왕푸징',type:'훠궈',p:130,s:0,lat:39.9130,lng:116.4113,m:[['涮羊肉','양고기 샤브샤브'],['麻酱小料','참깨 소스'],['糖蒜','마늘 절임']],note:'구리 냄비 양고기 샤브샤브의 노포'},
-{id:'s1',c:'sh',zh:'小杨生煎',ko:'샤오양 성젠 · 황허루',area:'황푸구 · 인민광장 근처',type:'면·간식',p:30,s:0,lat:31.2367,lng:121.4713,m:[['生煎包','군만두 성젠'],['牛肉粉丝汤','소고기 당면국']],note:'육즙 뜨거우니 한 입 살짝 물고'},
-{id:'s2',c:'sh',zh:'南翔馒头店',ko:'난샹 만터우 · 위위안',area:'황푸구 · 예원(豫园)',type:'면·간식',p:70,s:0,lat:31.2272,lng:121.4920,m:[['蟹粉小笼','게살 샤오룽바오'],['鲜肉小笼','고기 샤오룽바오']],note:'1층 포장 줄이 짧은 편'},
-{id:'s3',c:'sh',zh:'老正兴菜馆',ko:'라오정싱 · 상하이 요리',area:'황푸구 · 푸저우루',type:'현지 요리',p:150,s:0,lat:31.2352,lng:121.4810,m:[['红烧肉','홍사오러우'],['油爆虾','새우 튀김볶음'],['草头圈子','곱창 볶음']],note:'달고 짭짤한 본방(本帮) 요리'},
-{id:'s4',c:'sh',zh:'佳家汤包',ko:'자자 탕바오',area:'황푸구 · 황허루',type:'면·간식',p:35,s:0,lat:31.2373,lng:121.4717,m:[['纯蟹粉汤包','게살 탕바오'],['蛋皮汤','계란 지단국']],note:'샤오양 성젠과 같은 거리'},
-{id:'c1',c:'cd',zh:'陈麻婆豆腐',ko:'천마포 더우푸',area:'칭양구 · 칭화루 본점',type:'현지 요리',p:80,s:3,lat:30.6680,lng:104.0428,m:[['麻婆豆腐','마파두부'],['回锅肉','회과육'],['夫妻肺片','부부폐편']],note:'마파두부의 원조로 알려진 집'},
-{id:'c2',c:'cd',zh:'龙抄手',ko:'룽차오서우 · 춘시루',area:'진장구 · 춘시루',type:'면·간식',p:45,s:1,lat:30.6552,lng:104.0805,m:[['原汤抄手','맑은 국 완탕'],['红油抄手','고추기름 완탕'],['担担面','단단면']],note:'청두 간식을 소량씩 맛보는 세트 메뉴'},
-{id:'c3',c:'cd',zh:'钟水饺',ko:'중수이자오',area:'진장구 · 춘시루',type:'면·간식',p:30,s:2,lat:30.6560,lng:104.0790,m:[['钟水饺','달콤매콤 물만두'],['红油抄手','고추기름 완탕']],note:'달달한 고추기름 소스가 특징'},
-{id:'x1',c:'xa',zh:'老孙家饭庄',ko:'라오쑨자 · 둥다제',area:'베이린구 · 둥다제',type:'현지 요리',p:55,s:0,lat:34.2603,lng:108.9555,m:[['羊肉泡馍','양고기 파오모'],['牛肉泡馍','소고기 파오모']],note:'빵을 직접 잘게 뜯어 넣는 방식'},
-{id:'x2',c:'xa',zh:'贾三灌汤包子',ko:'자싼 관탕바오',area:'롄후구 · 회민가(回民街)',type:'면·간식',p:40,s:0,lat:34.2650,lng:108.9440,m:[['灌汤包','육즙 만두'],['八宝稀饭','팔보죽']],note:'회민가 먹자골목 안'}];
+{id:'b1',c:'bj',zh:'四季民福烤鸭店',ko:'쓰지민푸 오리구이 (고궁점)',area:'둥청구 · 고궁 동문 근처',type:'오리구이',p:160,s:0,lat:39.9142,lng:116.4036,m:[['北京烤鸭','베이징 오리구이'],['宫保鸡丁','궁바오 닭고기'],['麻酱烧饼','참깨 빵']],note:'저녁엔 대기 길어 앱 줄서기 추천'},
+{id:'b2',c:'bj',zh:'护国寺小吃',ko:'후궈쓰 전통 간식집',area:'시청구 · 후궈쓰 거리',type:'면·간식',p:30,s:0,lat:39.9379,lng:116.3727,m:[['豆汁儿','더우즈 (발효 녹두음료)'],['驴打滚','찹쌀떡'],['炒肝','돼지간 볶음탕']],note:'베이징 전통 간식 한 번에 맛보기'},
+{id:'b3',c:'bj',zh:'姚记炒肝店',ko:'야오지 간볶음탕',area:'시청구 · 고루(鼓楼) 앞',type:'면·간식',p:35,s:0,lat:39.9412,lng:116.3949,m:[['炒肝','차오간'],['包子','찐빵 만두'],['卤煮','루주 (내장 조림)']],note:'아침 식사로 인기'},
+{id:'b4',c:'bj',zh:'东来顺饭庄',ko:'둥라이순 양고기 샤브샤브',area:'둥청구 · 왕푸징',type:'훠궈',p:130,s:0,lat:39.9130,lng:116.4113,m:[['涮羊肉','양고기 샤브샤브'],['麻酱小料','참깨 소스'],['糖蒜','마늘 절임']],note:'구리 냄비 양고기 샤브샤브의 노포'},
+{id:'s1',c:'sh',zh:'小杨生煎',ko:'샤오양 군만두',area:'황푸구 · 인민광장 근처',type:'면·간식',p:30,s:0,lat:31.2367,lng:121.4713,m:[['生煎包','군만두 성젠'],['牛肉粉丝汤','소고기 당면국']],note:'육즙 뜨거우니 한 입 살짝 물고'},
+{id:'s2',c:'sh',zh:'南翔馒头店',ko:'난샹 샤오룽바오',area:'황푸구 · 예원(豫园)',type:'면·간식',p:70,s:0,lat:31.2272,lng:121.4920,m:[['蟹粉小笼','게살 샤오룽바오'],['鲜肉小笼','고기 샤오룽바오']],note:'1층 포장 줄이 짧은 편'},
+{id:'s3',c:'sh',zh:'老正兴菜馆',ko:'라오정싱 상하이 요리',area:'황푸구 · 푸저우루',type:'현지 요리',p:150,s:0,lat:31.2352,lng:121.4810,m:[['红烧肉','홍사오러우'],['油爆虾','새우 튀김볶음'],['草头圈子','곱창 볶음']],note:'달고 짭짤한 본방(本帮) 요리'},
+{id:'s4',c:'sh',zh:'佳家汤包',ko:'자자 육즙만두',area:'황푸구 · 황허루',type:'면·간식',p:35,s:0,lat:31.2373,lng:121.4717,m:[['纯蟹粉汤包','게살 탕바오'],['蛋皮汤','계란 지단국']],note:'샤오양 성젠과 같은 거리'},
+{id:'c1',c:'cd',zh:'陈麻婆豆腐',ko:'천마포 마파두부',area:'칭양구 · 칭화루 본점',type:'현지 요리',p:80,s:3,lat:30.6680,lng:104.0428,m:[['麻婆豆腐','마파두부'],['回锅肉','회과육'],['夫妻肺片','부부폐편']],note:'마파두부의 원조로 알려진 집'},
+{id:'c2',c:'cd',zh:'龙抄手',ko:'룽차오서우 완탕',area:'진장구 · 춘시루',type:'면·간식',p:45,s:1,lat:30.6552,lng:104.0805,m:[['原汤抄手','맑은 국 완탕'],['红油抄手','고추기름 완탕'],['担担面','단단면']],note:'청두 간식을 소량씩 맛보는 세트 메뉴'},
+{id:'c3',c:'cd',zh:'钟水饺',ko:'중수이자오 물만두',area:'진장구 · 춘시루',type:'면·간식',p:30,s:2,lat:30.6560,lng:104.0790,m:[['钟水饺','달콤매콤 물만두'],['红油抄手','고추기름 완탕']],note:'달달한 고추기름 소스가 특징'},
+{id:'x1',c:'xa',zh:'老孙家饭庄',ko:'라오쑨자 양고기 파오모',area:'베이린구 · 둥다제',type:'현지 요리',p:55,s:0,lat:34.2603,lng:108.9555,m:[['羊肉泡馍','양고기 파오모'],['牛肉泡馍','소고기 파오모']],note:'빵을 직접 잘게 뜯어 넣는 방식'},
+{id:'x2',c:'xa',zh:'贾三灌汤包子',ko:'자싼 육즙만두',area:'롄후구 · 회민가(回民街)',type:'면·간식',p:40,s:0,lat:34.2650,lng:108.9440,m:[['灌汤包','육즙 만두'],['八宝稀饭','팔보죽']],note:'회민가 먹자골목 안'}];
 const TYPES=['오리구이','훠궈','현지 요리','면·간식'];
 const PR=[['~¥50',0,50],['¥50–150',50,150],['¥150+',150,1e9]];
 const SP=['안 매움','조금 매움','매움'];
@@ -700,9 +700,9 @@ function filtersR(){chipRow('#fCity','c',[['all','전체'],...Object.entries(CIT
 const spiceLv=s=>s===0?0:s<=1?1:2;
 function foodR(){const L=R.filter(r=>(F.c==='all'||(F.c==='fav'?fav.includes(r.id):r.c===F.c))&&(F.t==='all'||r.type===F.t)&&(F.p==='all'||(r.p>=PR[F.p][1]&&r.p<PR[F.p][2]))&&(F.s==='all'||spiceLv(r.s)===+F.s));
   $('#rList').innerHTML=L.length?L.map(r=>{const st=rate5[r.id]||0;return `<article class="rc" data-id="${r.id}">
-   <div class="hd"><div><h3 class="zh">${r.zh}</h3><p class="ko">${r.ko}</p></div><button class="heart" data-fav aria-pressed="${fav.includes(r.id)}" aria-label="가고 싶은 곳 저장"><svg width="20" height="20" viewBox="0 0 24 24" fill="${fav.includes(r.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.4C1.2 8.3 3.4 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.4 0 5.6 3.3 4.3 6.6C19.5 16.4 12 21 12 21z"/></svg></button></div>
+   <div class="hd"><div><h3>${r.ko}</h3><p class="ko zh">${r.zh}</p></div><button class="heart" data-fav aria-pressed="${fav.includes(r.id)}" aria-label="가고 싶은 곳 저장"><svg width="20" height="20" viewBox="0 0 24 24" fill="${fav.includes(r.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.4C1.2 8.3 3.4 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.4 0 5.6 3.3 4.3 6.6C19.5 16.4 12 21 12 21z"/></svg></button></div>
    <div class="meta"><span>${CITY[r.c]}</span><span>${r.area}</span><span>1인 약 ¥${r.p}</span><span>${r.type}</span><span class="${r.s?'hot':''}">${r.s?'辣'.repeat(Math.min(r.s,3))+' '+SP[spiceLv(r.s)]:'안 매움'}</span></div>
-   <div class="menus">${r.m.map(([z,k])=>`<button class="mn" data-order="${z}"><b class="zh">${z}</b><span>${k}</span></button>`).join('')}</div>
+   <div class="menus">${r.m.map(([z,k])=>`<button class="mn" data-order="${z}" data-ko="${k}"><b>${k}</b><span class="zh">${z}</span></button>`).join('')}</div>
    <p class="tiny">${r.note}</p>
    <div class="stars" aria-label="내 별점">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${n<=st?'on':''}" aria-label="${n}점">★</button>`).join('')}</div>
    <textarea class="memo" data-memo placeholder="나만의 메모" aria-label="메모">${esc(memo[r.id]||'')}</textarea>
@@ -711,7 +711,7 @@ document.querySelector('#v-food .filters').addEventListener('click',e=>{const b=
 $('#rList').addEventListener('click',e=>{const card=e.target.closest('[data-id]');if(!card)return;const id=card.dataset.id,r=R.find(x=>x.id===id);
   if(e.target.closest('[data-fav]')){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];LS.set('fav',fav);foodR();return}
   const s=e.target.closest('[data-star]');if(s){rate5[id]=+s.dataset.star===rate5[id]?0:+s.dataset.star;LS.set('rate',rate5);foodR();return}
-  const o=e.target.closest('[data-order]');if(o){openFull({zh:`请给我来一份${o.dataset.order}`,ko:`${o.querySelector('span').textContent} 하나 주세요`});return}
+  const o=e.target.closest('[data-order]');if(o){openFull({zh:`请给我来一份${o.dataset.order}`,ko:`${o.dataset.ko} 하나 주세요`});return}
   const g=e.target.closest('[data-go]');if(g){mapCity=r.c;mapSel=id}
   const p=e.target.closest('[data-plan]');if(p){addToPlan(r);p.textContent='추가됨';}});
 $('#rList').addEventListener('input',e=>{if(!e.target.matches('[data-memo]'))return;memo[e.target.closest('[data-id]').dataset.id]=e.target.value;LS.set('memo',memo)});
@@ -740,11 +740,11 @@ function drawMap(){const s=$('#mSvg'),Wd=s.clientWidth,H=s.clientHeight;if(!Wd)r
   const ink=getComputedStyle(document.body).color;
   s.innerHTML=`<g stroke="currentColor" opacity=".08">${grid}</g>
    <g transform="translate(${X(lm.lng)},${Y(lm.lat)})"><rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" fill="${ink}" opacity=".85"/><text y="26" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">${lm.n}</text></g>
-   ${L.map((r,i)=>{const on=r.id===mapSel;return `<g class="pin" data-pin="${r.id}" transform="translate(${X(r.lng)},${Y(r.lat)})"><circle r="${on?17:13}" fill="#e0352b" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${i+1}</text>${on?`<text y="-24" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}" class="zh">${r.zh}</text>`:''}</g>`}).join('')}
+   ${L.map((r,i)=>{const on=r.id===mapSel;return `<g class="pin" data-pin="${r.id}" transform="translate(${X(r.lng)},${Y(r.lat)})"><circle r="${on?17:13}" fill="#e0352b" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${i+1}</text>${on?`<text y="-24" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">${r.ko.split(' (')[0]}</text>`:''}</g>`}).join('')}
    <g transform="translate(16,${H-16})"><line x1="0" y1="0" x2="${m1km}" y2="0" stroke="${ink}" stroke-width="2"/><text y="-6" font-size="12" fill="${ink}">1km</text></g>`;
-  $('#mList').innerHTML=L.map((r,i)=>`<button class="mi ${r.id===mapSel?'on':''}" data-pin="${r.id}"><i>${i+1}</i><span><b class="zh">${r.zh}</b><span>${r.ko} · ¥${r.p}</span></span></button>`).join('');
+  $('#mList').innerHTML=L.map((r,i)=>`<button class="mi ${r.id===mapSel?'on':''}" data-pin="${r.id}"><i>${i+1}</i><span><b>${r.ko}</b><span><span class="zh">${r.zh}</span> · ¥${r.p}</span></span></button>`).join('');
   const r=L.find(x=>x.id===mapSel);
-  $('#mDet').innerHTML=`<small style="opacity:.7">${r.area}</small><h3 class="zh" style="margin-top:4px;font-size:24px">${r.zh}</h3><p style="opacity:.8;font-size:14px;margin-top:4px">${r.m.map(m=>m[0]).join(' · ')}</p><div class="row"><a class="btn sm" target="_blank" rel="noopener" href="${amapView(r)}">고덕지도에서 보기</a><a class="btn sm pri" target="_blank" rel="noopener" href="${amapNav(r)}">길찾기</a><button class="btn sm" data-card="${r.zh}|택시 기사에게: ${r.ko}">기사에게 보여주기</button></div>`}
+  $('#mDet').innerHTML=`<small style="opacity:.7">${r.area}</small><h3 style="margin-top:4px;font-size:24px">${r.ko}</h3><p class="zh" style="opacity:.75;font-size:14px;margin-top:2px">${r.zh}</p><p style="opacity:.85;font-size:14px;margin-top:8px">${r.m.map(m=>m[1]).join(' · ')}</p><div class="row"><a class="btn sm" target="_blank" rel="noopener" href="${amapView(r)}">고덕지도에서 보기</a><a class="btn sm pri" target="_blank" rel="noopener" href="${amapNav(r)}">길찾기</a><button class="btn sm" data-card="${r.zh}|${r.ko}">기사에게 보여주기</button></div>`}
 $('#v-map').addEventListener('click',e=>{const c=e.target.closest('[data-mc]');if(c){mapCity=c.dataset.mc;mapSel=null;drawMap();return}
   const p=e.target.closest('[data-pin]');if(p){mapSel=p.dataset.pin;drawMap()}});
 
@@ -764,17 +764,17 @@ const TQ=[['여행에서 가장 기대되는 건?',[['오래된 유적과 역사
 let tq={i:0,sc:{}};
 function tR(){if(tq.i<TQ.length){const [q,o]=TQ[tq.i];$('#tBox').innerHTML=`<p class="tiny">${tq.i+1} / ${TQ.length}</p><h3 style="margin-top:6px;font-size:22px">${q}</h3><div class="qa">${o.map((a,i)=>`<button data-t="${i}">${a[0]}</button>`).join('')}</div>`;return}
   const best=Object.entries(tq.sc).sort((a,b)=>b[1]-a[1])[0][0],c=CT[best];
-  $('#tBox').innerHTML=`<div class="city"><div class="zh">${c.zh}</div><div><p class="tiny">추천 도시</p><h3 style="font-size:26px;margin:4px 0 8px">${c.n}</h3><p class="sub">${c.d}</p></div></div><div class="row" style="margin-top:18px">${CITY[best]?`<a class="btn pri" href="#food" data-city="${best}">${c.n} 맛집 보기</a>`:''}<button class="btn" id="tAgain">다시 하기</button></div>`}
+  $('#tBox').innerHTML=`<div class="city" style="grid-template-columns:1fr"><div><p class="tiny">추천 도시</p><h3 style="font-size:26px;margin:4px 0 8px">${c.n}</h3><p class="sub">${c.d}</p></div></div><div class="row" style="margin-top:18px">${CITY[best]?`<a class="btn pri" href="#food" data-city="${best}">${c.n} 맛집 보기</a>`:''}<button class="btn" id="tAgain">다시 하기</button></div>`}
 $('#tBox').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){TQ[tq.i][1][+b.dataset.t][1].split(' ').forEach((k,i)=>tq.sc[k]=(tq.sc[k]||0)+(i?1:2));tq.i++;tR();return}
   if(e.target.id==='tAgain'){tq={i:0,sc:{}};tR()}const c=e.target.closest('[data-city]');if(c){F.c=c.dataset.city;filtersR();foodR()}});
 
 /* ---------- 플래너 ---------- */
-let plan=LS.get('plan',[{d:'1일차',items:[{t:'10:00',p:'天安门广场',m:'천안문 광장 · 여권 지참'},{t:'12:30',p:'四季民福烤鸭店',m:'점심 오리구이'}]}]);
+let plan=LS.get('plan',[{d:'1일차',items:[{t:'10:00',p:'천안문 광장',m:'天安门广场 · 여권 지참'},{t:'12:30',p:'쓰지민푸 오리구이',m:'四季民福烤鸭店 · 점심'}]}]);
 const saveP=()=>LS.set('plan',plan);
 function planR(){$('#planList').innerHTML=plan.length?plan.map((d,di)=>`<div class="day"><header><b>${esc(d.d)}</b><button class="btn sm" data-dd="${di}">날짜 삭제</button></header>
-  ${d.items.sort((a,b)=>a.t.localeCompare(b.t)).map((it,ii)=>`<div class="pi"><time>${esc(it.t)}</time><div><b class="zh">${esc(it.p)}</b><span>${esc(it.m)}</span></div><button class="btn sm" data-di="${di}-${ii}" aria-label="삭제">삭제</button></div>`).join('')}
+  ${d.items.sort((a,b)=>a.t.localeCompare(b.t)).map((it,ii)=>`<div class="pi"><time>${esc(it.t)}</time><div><b>${esc(it.p)}</b><span>${esc(it.m)}</span></div><button class="btn sm" data-di="${di}-${ii}" aria-label="삭제">삭제</button></div>`).join('')}
   <form class="pf" data-df="${di}"><input class="inp" type="time" name="t" value="09:00" required aria-label="시간"><input class="inp" name="p" placeholder="장소" required aria-label="장소"><input class="inp" name="m" placeholder="메모" aria-label="메모"><button class="btn pri">추가</button></form></div>`).join(''):`<div class="empty">날짜 추가로 시작</div>`}
-function addToPlan(r){if(!plan.length)plan.push({d:'1일차',items:[]});plan[plan.length-1].items.push({t:'12:00',p:r.zh,m:r.ko});saveP();planR()}
+function addToPlan(r){if(!plan.length)plan.push({d:'1일차',items:[]});plan[plan.length-1].items.push({t:'12:00',p:r.ko,m:r.zh});saveP();planR()}
 $('#addDay').addEventListener('click',()=>{plan.push({d:`${plan.length+1}일차`,items:[]});saveP();planR()});
 $('#clrPlan').addEventListener('click',e=>{if(e.target.dataset.sure){plan=[];saveP();planR();e.target.textContent='전체 비우기';delete e.target.dataset.sure}else{e.target.dataset.sure=1;e.target.textContent='한 번 더 누르면 삭제'}});
 $('#planList').addEventListener('click',e=>{const a=e.target.closest('[data-dd]');if(a){plan.splice(+a.dataset.dd,1);saveP();planR();return}
@@ -787,7 +787,7 @@ const ARTS=[
 ['实','실명제와 외국인이 겪는 앱 장벽','모든 계정은 실명 인증과 연결',`<p>휴대폰 번호 개통, 결제 계정, 기차표, 호텔 숙박까지 신분증(외국인은 여권) 실명 등록이 원칙. 인터넷 계정도 실명 번호와 묶인다.</p><ul><li>중국 휴대폰 번호가 없으면 가입이 막히는 앱 다수</li><li>여권 인증이 늦거나 실패하면 결제 한도 제한</li><li>그래서 여행자는 알리페이·위챗 안의 <b>미니프로그램(小程序)</b>으로 디디·메이투안을 우회 이용</li></ul>`],
 ['坐','중국 지도 좌표가 틀어져 있는 이유','GCJ-02, 일명 화성 좌표계',`<p>중국은 국가 안보를 이유로 국내 지도에 세계 표준 GPS 좌표(WGS-84)를 그대로 쓰지 못하게 하고, 비공개 알고리즘으로 위치를 일정하게 비튼 <b>GCJ-02</b>를 쓰도록 한다. 중국 내 지도 서비스는 이 좌표로 서비스해야 허가를 받는다.</p><p>그 결과 구글 지도처럼 해외 지도에서는 위성사진과 도로, 내 위치 점이 수백 미터 어긋나 보이는 일이 생긴다. 고덕지도·바이두지도가 정확한 이유.</p><div class="gcj"><div class="gfig"><svg id="gSvg" role="img" aria-label="WGS-84 위치와 GCJ-02 표시 위치 차이"></svg></div><div class="gnum"><div class="row" id="gCity"></div><small class="sub">이 사이트 맛집 좌표로 직접 계산한 차이</small><b id="gM">0m</b><p class="sub" id="gT"></p></div></div>`],
 ['礼','팁 문화와 식사 예절','팁 대신 지켜야 할 것들',`<ul><li><b>팁은 없음</b>. 일반 식당·택시에서 팁을 주지 않는다. 고급 호텔·식당은 봉사료(服务费)가 계산서에 포함되기도.</li><li><b>물은 뜨거운 물</b>이 기본. 찬물은 “冰水”로 따로 요청.</li><li>밀봉된 식기 세트는 <b>유료</b>(1~3위안)인 경우가 많다.</li><li>젓가락을 밥에 꽂아 두지 않기. 제사를 연상시킨다.</li><li>함께 먹는 요리는 큰 접시를 가운데 두고 나눠 먹는 방식. 남기는 것이 대접이 충분했다는 의미가 되는 지역도 있다.</li><li>식사 후 계산은 서로 내겠다고 다투는 문화. 초대받은 자리라면 다음에 답례를.</li></ul>`]];
-$('#arts').innerHTML=ARTS.map(([z,t,s,b],i)=>`<details class="art"${i===2?' open':''}><summary><span class="zh">${z}</span><span><h3>${t}</h3><p>${s}</p></span></summary><div class="in">${b}</div></details>`).join('');
+$('#arts').innerHTML=ARTS.map(([z,t,s,b],i)=>`<details class="art"${i===2?' open':''}><summary><span><h3>${t}</h3><p>${s}</p></span></summary><div class="in">${b}</div></details>`).join('');
 const PI=Math.PI;
 function tLat(x,y){let r=-100+2*x+3*y+.2*y*y+.1*x*y+.2*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*PI)+20*Math.sin(2*x*PI))*2/3;r+=(20*Math.sin(y*PI)+40*Math.sin(y/3*PI))*2/3;r+=(160*Math.sin(y/12*PI)+320*Math.sin(y*PI/30))*2/3;return r}
 function tLng(x,y){let r=300+x+2*y+.1*x*x+.1*x*y+.1*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*PI)+20*Math.sin(2*x*PI))*2/3;r+=(20*Math.sin(x*PI)+40*Math.sin(x/3*PI))*2/3;r+=(150*Math.sin(x/12*PI)+300*Math.sin(x/30*PI))*2/3;return r}
@@ -859,11 +859,12 @@ function ill(k){const [t,c,c2]=k.split(':');let g='';
  else if(t==='crepe')g=`<path d="M12 80L40 10l28 70z" fill="${c}"/><path d="M12 80L40 10l28 70z" fill="none" stroke="#c98d2f" stroke-width="2"/><path d="M20 62l40 0M26 46l28 0" stroke="#fff3c8" stroke-width="5" stroke-linecap="round"/><path d="M24 70h32" stroke="#6aa84f" stroke-width="3" stroke-linecap="round"/><g fill="#7a4a1f" opacity=".35"><circle cx="34" cy="54" r="1.4"/><circle cx="46" cy="58" r="1.4"/><circle cx="40" cy="40" r="1.4"/></g><rect x="22" y="78" width="36" height="14" rx="2" fill="#fff" stroke="#00000014"/>`;
  else if(t==='cutlet')g=`<ellipse cx="40" cy="52" rx="36" ry="30" fill="${c}"/><ellipse cx="40" cy="52" rx="36" ry="30" fill="none" stroke="#b87425" stroke-width="2"/>${[[24,40],[40,34],[56,44],[30,60],[48,62],[38,50],[60,58],[20,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#f3c27a"/>`).join('')}<path d="M54 24l14-10" stroke="#c8a57a" stroke-width="3" stroke-linecap="round"/>`;
  return `<svg viewBox="0 0 80 100" aria-hidden="true">${g}</svg>`}
+const KN={"鸡柳套餐": "치킨스틱 세트", "麻辣烫": "마라탕", "冷锅串串": "차가운 마라 꼬치", "羊肉串": "양꼬치", "鸭脖": "매운 오리목 조림", "中国汉堡": "중국식 버거", "螺蛳粉": "우렁이 쌀국수", "黄焖鸡米饭": "간장 닭찜 덮밥", "煎饼果子": "중국식 전병", "鸡排": "대왕 치킨커틀릿", "冰鲜柠檬水": "레몬 아이스티", "伯牙绝弦": "재스민 밀크티", "多肉葡萄": "청포도 과일차", "杨枝甘露": "망고 자몽 디저트 음료", "生椰拿铁": "코코넛 라떼", "血糯米奶茶": "흑찹쌀 밀크티", "烧仙草": "선초 젤리 음료", "手打柠檬茶": "수제 레몬 홍차"};
 let sk='food',mood=null,pick=null;
 function snR(){$$('[data-sk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sk===sk));
   $('#sMood').innerHTML=MOOD[sk].map(([k,l])=>`<button class="chip" data-md="${k}" aria-pressed="${mood===k}">${l}</button>`).join('');
   const L=SN[sk].filter(x=>!mood||x[5].split(' ').includes(mood));
-  $('#sRes').innerHTML=L.map(([br,ko,m,d,p,,il])=>`<div class="si ${pick===m?'pick':''}"><div class="ill" style="background:${tint(il.split(':')[1])}">${ill(il)}</div><span class="br"><span class="zh">${br}</span> · ${ko}</span><b class="zh">${m}</b><p>${d}</p><div class="ft"><span>약 ¥${p}</span><button class="btn sm" data-sorder="${m}">${sk==='drink'?'주문 카드 만들기':'주문 카드'}</button></div></div>`).join('');
+  $('#sRes').innerHTML=L.map(([br,ko,m,d,p,,il])=>`<div class="si ${pick===m?'pick':''}"><div class="ill" style="background:${tint(il.split(':')[1])}">${ill(il)}</div><span class="br">${ko} <span class="zh">${br}</span></span><b>${KN[m]||m}</b><span class="zh" style="font-size:15px;color:var(--sub);margin-top:-6px">${m}</span><p>${d}</p><div class="ft"><span>약 ¥${p}</span><button class="btn sm" data-sorder="${m}">${sk==='drink'?'주문 카드 만들기':'주문 카드'}</button></div></div>`).join('');
   $('#bldWrap').style.display=sk==='drink'?'':'none'}
 $('#v-food').addEventListener('click',e=>{const a=e.target.closest('[data-sk]');if(a){sk=a.dataset.sk;mood=null;pick=null;snR();return}
   const m=e.target.closest('[data-md]');if(m){mood=mood===m.dataset.md?null:m.dataset.md;pick=null;snR();return}
@@ -871,11 +872,11 @@ $('#v-food').addEventListener('click',e=>{const a=e.target.closest('[data-sk]');
 $('#sRand').addEventListener('click',()=>{const L=SN[sk].filter(x=>!mood||x[5].split(' ').includes(mood));pick=L[Math.floor(Math.random()*L.length)][2];snR();if(sk==='drink'){B.d=pick;bR()}});
 const BS=[['中杯','중'],['大杯','대']],BI=[['正常冰','얼음 보통'],['少冰','얼음 적게'],['去冰','얼음 빼기'],['常温','상온'],['热','뜨겁게']],BG=[['标准糖','기본 당도'],['七分糖','70%'],['五分糖','50%'],['三分糖','30%'],['不另外加糖','설탕 추가 없이']];
 let B={d:SN.drink[1][2],s:1,i:1,g:3};
-function opt(el,arr,key){$(el).innerHTML=arr.map(([z,k],i)=>`<button class="chip" data-b="${key}" data-i="${i}" aria-pressed="${B[key]===i}"><span class="zh">${z}</span> ${k}</button>`).join('')}
-function bR(){$('#bD').innerHTML=SN.drink.map(x=>`<option value="${x[2]}" ${x[2]===B.d?'selected':''}>${x[2]} · ${x[0]}</option>`).join('');
+function opt(el,arr,key){$(el).innerHTML=arr.map(([z,k],i)=>`<button class="chip" data-b="${key}" data-i="${i}" aria-pressed="${B[key]===i}">${k} <span class="zh" style="opacity:.6;font-weight:500">${z}</span></button>`).join('')}
+function bR(){$('#bD').innerHTML=SN.drink.map(x=>`<option value="${x[2]}" ${x[2]===B.d?'selected':''}>${KN[x[2]]} · ${x[1]}</option>`).join('');
   opt('#bS',BS,'s');opt('#bI',BI,'i');opt('#bG',BG,'g');
   const t=`${B.d}，${BS[B.s][0]}，${BI[B.i][0]}，${BG[B.g][0]}`;$('#bOut').textContent=t;
-  $('#bKo').textContent=`${SN.drink.find(x=>x[2]===B.d)[1]}의 ${B.d} · ${BS[B.s][1]} 사이즈 · ${BI[B.i][1]} · 당도 ${BG[B.g][1]}`}
+  $('#bKo').textContent=`${SN.drink.find(x=>x[2]===B.d)[1]} ${KN[B.d]} · ${BS[B.s][1]} 사이즈 · ${BI[B.i][1]} · 당도 ${BG[B.g][1]}`}
 $('#bD').addEventListener('change',e=>{B.d=e.target.value;bR()});
 $('#bldWrap').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){B[b.dataset.b]=+b.dataset.i;bR()}});
 $('#bOpen').addEventListener('click',()=>openFull({zh:'我要一杯'+$('#bOut').textContent,ko:$('#bKo').textContent}));
