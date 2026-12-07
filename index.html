@@ -18,7 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111114);--ink:light-dark(#191f28,#f2f3f5);--sub:light-dark(#6b7684,#9aa0aa);--line:light-dark(#e5e8eb,#2a2b31);--fill:light-dark(#f2f4f6,#1c1d22);--card:light-dark(#fff,#18191d);--red:#e0352b;--redbg:light-dark(#fdeceb,#3a1715);--ok:light-dark(#1b8f5a,#4cc38a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;letter-spacing:-.02em}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
 p{margin:0}.sub{color:var(--sub)}.zh{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
@@ -33,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .box{background:var(--fill);border-radius:20px;padding:20px}
 .view{display:none;padding-bottom:80px}.view.on{display:block}
 .sec{padding-top:24px;padding-bottom:8px}
-.subnav{position:sticky;top:61px;z-index:10;background:var(--bg);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}.subnav::-webkit-scrollbar{display:none}.subnav:empty{display:none}
+.subnav{flex-wrap:wrap;position:sticky;top:61px;z-index:10;background:var(--bg);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}.subnav::-webkit-scrollbar{display:none}.subnav:empty{display:none}
 .subnav a{flex:none;min-height:38px;padding:0 14px;border-radius:99px;background:var(--fill);color:var(--sub);font-weight:600;font-size:15px;display:flex;align-items:center;text-decoration:none}
 .subnav a[aria-current=page]{background:var(--ink);color:var(--bg)}.sec>header{margin-bottom:18px}.sec>header p{margin-top:6px}
 .tiny{font-size:13px;color:var(--sub)}
@@ -97,18 +97,20 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
 .logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:inherit}
-.logo img{display:block;width:30px;height:30px;border-radius:8px}
-.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}.nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;padding:8px 12px;border-radius:10px;color:var(--sub);text-decoration:none;font-weight:600;font-size:15px}
+.logo img{display:block;width:38px;height:38px;border-radius:10px}.logo{font-size:19px;gap:10px}
+.nav{display:flex;gap:4px;flex:1;justify-content:space-between;max-width:640px;margin-left:auto}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:8px 14px;border-radius:10px;color:var(--sub);text-decoration:none;font-weight:600;font-size:15px}
 .nav a[aria-current=page]{color:var(--ink);background:var(--fill)}
-@media(max-width:600px){.top .wrap{gap:10px}.logo span{display:none}.nav a{padding:8px 10px}}
+.nav .s{display:none}
+@media(max-width:760px){.nav .l{display:none}.nav .s{display:inline}}
+@media(max-width:600px){.top .wrap{gap:12px;height:60px}.logo span{display:none}.logo img{width:34px;height:34px}.nav{gap:0;max-width:none}.nav a{padding:8px 9px;font-size:15px}}
 </style>
 <nav class="top"><div class="wrap">
-  <a class="logo" href="#home"><img src="logo.png" width="30" height="30" alt=""><span>처음 중국</span></a>
+  <a class="logo" href="#home"><img src="logo.png" width="38" height="38" alt=""><span>처음 중국</span></a>
   <div class="nav" id="nav">
-    <a href="#home">홈</a><a href="#tools">실전 도구</a><a href="#food">맛집</a><a href="#map">지도</a><a href="#prep">여행 준비</a><a href="#culture">사회문화</a>
+    <a href="#home">홈</a><a href="#tools"><span class="l">실전 도구</span><span class="s">도구</span></a><a href="#food">맛집</a><a href="#map">지도</a><a href="#prep"><span class="l">여행 준비</span><span class="s">준비</span></a><a href="#culture"><span class="l">사회문화</span><span class="s">문화</span></a>
   </div>
 </div></nav>
 
@@ -333,8 +335,8 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 <style>
 .ftop{padding:24px 0 0}
 .filters{display:grid;gap:10px;margin:20px 0}
-.fl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fl::-webkit-scrollbar{display:none}.fl .chip{flex:none}
-.fl small{flex:none;align-self:center;width:44px;font-size:13px;color:var(--sub);font-weight:600}
+.fl{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:2px}.fl::-webkit-scrollbar{display:none}.fl .chip{flex:none}
+.fl small{flex:none;align-self:center;width:40px;font-size:13px;color:var(--sub);font-weight:600}
 .rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 @media(max-width:400px){.rlist{grid-template-columns:1fr}}
 .rc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
@@ -375,7 +377,10 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
   <style>
   .snk{background:var(--fill);border-radius:28px;padding:clamp(20px,3vw,32px)}
   .sres{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:16px}
-  .si{background:var(--card);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .si{background:var(--card);border-radius:20px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+  .ill{height:132px;border-radius:14px;display:grid;place-items:center;margin-bottom:4px}.ill svg{height:104px;width:auto;transition:transform .3s}.si:hover .ill svg{transform:rotate(-4deg) scale(1.05)}
+  .si>*:not(.ill){margin-inline:4px}
+  @media(max-width:600px){.ill{height:108px}.ill svg{height:86px}}
   .si .br{font-size:13px;color:var(--sub)}.si b{font-size:22px;line-height:1.2}.si p{font-size:14px;color:var(--sub)}
   .si .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
   .si .ft span{font-weight:700;white-space:nowrap}
@@ -822,31 +827,43 @@ $('#tailF').addEventListener('submit',e=>{e.preventDefault();const n=$('#tailN')
 
 /* ---------- 간식·음료 ---------- */
 const SN={food:[
-['鸡柳大人','지류따런','鸡柳套餐','닭가슴살 튀김 스틱에 떡·감자튀김을 곁들인 세트. 시즈닝 맵기 선택 가능',15,'cheap night hearty'],
-['杨国福麻辣烫','양궈푸 마라탕','麻辣烫','재료를 직접 골라 무게로 계산하는 마라탕 체인',30,'spicy hearty'],
-['冷锅串串 · 钵钵鸡','렁궈촨촨 · 보보지','冷锅串串','마라 양념에 담가 먹는 차가운 꼬치. 꼬치 개수로 계산',35,'spicy night'],
-['烧烤摊','길거리 꼬치구이','羊肉串','쯔란 뿌린 양꼬치. 밤참(夜宵)의 기본',40,'spicy night hearty'],
-['绝味鸭脖','줴웨이 야보','鸭脖','매콤달콤한 오리목 조림. 숙소에서 먹기 좋은 간식',25,'spicy night'],
-['塔斯汀','타스팅','中国汉堡','중국식 빵 반죽으로 만든 버거. 가성비 패스트푸드',18,'cheap hearty'],
-['螺蛳粉','뤄쓰펀','螺蛳粉','우렁이 육수 쌀국수. 냄새는 강하지만 중독성',22,'spicy hearty'],
-['黄焖鸡米饭','황먼지 미판','黄焖鸡米饭','간장 닭찜 덮밥. 맵지 않아 실패 없는 배달 메뉴',22,'light hearty'],
-['煎饼果子','젠빙궈쯔','煎饼果子','얇은 전병에 계란과 바삭한 튀김을 싼 아침 길거리 음식',10,'cheap light'],
-['正新鸡排','정신 지파이','鸡排','얼굴만 한 닭가슴살 커틀릿',15,'cheap night']],
+['鸡柳大人','지류따런','鸡柳套餐','닭가슴살 튀김 스틱에 떡·감자튀김을 곁들인 세트. 시즈닝 맵기 선택 가능',15,'cheap night hearty','box:#d9a05b'],
+['杨国福麻辣烫','양궈푸 마라탕','麻辣烫','재료를 직접 골라 무게로 계산하는 마라탕 체인',30,'spicy hearty','bowl:#d8432f'],
+['冷锅串串 · 钵钵鸡','렁궈촨촨 · 보보지','冷锅串串','마라 양념에 담가 먹는 차가운 꼬치. 꼬치 개수로 계산',35,'spicy night','skew:#c8372d'],
+['烧烤摊','길거리 꼬치구이','羊肉串','쯔란 뿌린 양꼬치. 밤참(夜宵)의 기본',40,'spicy night hearty','skew:#8a4a2b'],
+['绝味鸭脖','줴웨이 야보','鸭脖','매콤달콤한 오리목 조림. 숙소에서 먹기 좋은 간식',25,'spicy night','neck:#9a3324'],
+['塔斯汀','타스팅','中国汉堡','중국식 빵 반죽으로 만든 버거. 가성비 패스트푸드',18,'cheap hearty','burger:#d99a4e'],
+['螺蛳粉','뤄쓰펀','螺蛳粉','우렁이 육수 쌀국수. 냄새는 강하지만 중독성',22,'spicy hearty','bowl:#c9572e'],
+['黄焖鸡米饭','황먼지 미판','黄焖鸡米饭','간장 닭찜 덮밥. 맵지 않아 실패 없는 배달 메뉴',22,'light hearty','bowl:#9b6a3a'],
+['煎饼果子','젠빙궈쯔','煎饼果子','얇은 전병에 계란과 바삭한 튀김을 싼 아침 길거리 음식',10,'cheap light','crepe:#e3b45c'],
+['正新鸡排','정신 지파이','鸡排','얼굴만 한 닭가슴살 커틀릿',15,'cheap night','cutlet:#d6913e']],
 drink:[
-['蜜雪冰城','미쉐빙청','冰鲜柠檬水','레몬 아이스티. 한 잔에 커피값의 몇 분의 일인 압도적 가성비',4,'cheap fruit'],
-['霸王茶姬','바왕차지','伯牙绝弦','재스민 녹차 밀크티. 브랜드 대표 메뉴',18,'milk'],
-['喜茶','시차','多肉葡萄','청포도 과육이 듬뿍 든 과일차',19,'fruit'],
-['茶百道','차바이다오','杨枝甘露','망고·자몽·사고가 들어간 디저트 음료',16,'fruit sweet'],
-['瑞幸咖啡','루이싱','生椰拿铁','코코넛 밀크 라떼. 앱 쿠폰 쓰면 더 저렴',15,'coffee'],
-['沪上阿姨','후상아이','血糯米奶茶','흑찹쌀이 씹히는 밀크티',14,'milk sweet'],
-['书亦烧仙草','수이 사오셴차오','烧仙草','선초 젤리와 토핑이 가득한 디저트 음료',12,'sweet milk'],
-['柠季','닝지','手打柠檬茶','레몬을 찧어 만든 홍차. 상큼하고 쌉싸름',13,'fruit cheap']]};
+['蜜雪冰城','미쉐빙청','冰鲜柠檬水','레몬 아이스티. 한 잔에 커피값의 몇 분의 일인 압도적 가성비',4,'cheap fruit','cup:#f6d64a:#fff6c2'],
+['霸王茶姬','바왕차지','伯牙绝弦','재스민 녹차 밀크티. 브랜드 대표 메뉴',18,'milk','cup:#e9d6b8:#f7efe2'],
+['喜茶','시차','多肉葡萄','청포도 과육이 듬뿍 든 과일차',19,'fruit','cup:#8cc36b:#dff0c8'],
+['茶百道','차바이다오','杨枝甘露','망고·자몽·사고가 들어간 디저트 음료',16,'fruit sweet','cup:#f4a53b:#fde2b5'],
+['瑞幸咖啡','루이싱','生椰拿铁','코코넛 밀크 라떼. 앱 쿠폰 쓰면 더 저렴',15,'coffee','cup:#b98a62:#f3e7d6'],
+['沪上阿姨','후상아이','血糯米奶茶','흑찹쌀이 씹히는 밀크티',14,'milk sweet','cup:#8e5b8f:#efe0ef'],
+['书亦烧仙草','수이 사오셴차오','烧仙草','선초 젤리와 토핑이 가득한 디저트 음료',12,'sweet milk','cup:#4a3426:#c9b8a8'],
+['柠季','닝지','手打柠檬茶','레몬을 찧어 만든 홍차. 상큼하고 쌉싸름',13,'fruit cheap','cup:#d9902e:#fbe3b8']]};
 const MOOD={food:[['spicy','매운 거'],['night','야식'],['cheap','싸게'],['hearty','든든하게'],['light','순하게']],drink:[['fruit','과일차'],['milk','밀크티'],['coffee','커피'],['sweet','달달하게'],['cheap','가성비']]};
+
+const tint=c=>c+'24';
+function ill(k){const [t,c,c2]=k.split(':');let g='';
+ if(t==='cup')g=`<path d="M22 22h36l-4 70a6 6 0 0 1-6 5H32a6 6 0 0 1-6-5z" fill="#fff" stroke="#00000014"/><path d="M24.5 40h31l-3.2 51a5 5 0 0 1-5 4.5H32.7a5 5 0 0 1-5-4.5z" fill="${c}"/><path d="M24.5 40h31l-.6 9c-10 4-20-4-29.8 2z" fill="${c2}" opacity=".85"/>${t&&c==='#4a3426'?'<g fill="#e9d8c4"><circle cx="34" cy="80" r="3"/><circle cx="45" cy="74" r="2.5"/><circle cx="40" cy="86" r="2.5"/></g>':''}${c==='#8e5b8f'||c==='#f4a53b'?'<g fill="#3a2a2a" opacity=".55"><circle cx="33" cy="84" r="2.6"/><circle cx="41" cy="88" r="2.6"/><circle cx="48" cy="83" r="2.6"/><circle cx="37" cy="78" r="2.4"/></g>':''}${c==='#d9902e'||c==='#f6d64a'?'<circle cx="46" cy="64" r="9" fill="#fff3a8" stroke="#e8c53a" stroke-width="2"/><path d="M46 55v18M37 64h18M40 58l12 12M52 58L40 70" stroke="#e8c53a" stroke-width="1"/>':''}<rect x="18" y="14" width="44" height="10" rx="4" fill="#fff" stroke="#00000018"/><path d="M48 14l6-14" stroke="${c==='#e9d6b8'?'#b98a62':'#e0352b'}" stroke-width="5" stroke-linecap="round"/>`;
+ else if(t==='bowl')g=`<ellipse cx="40" cy="44" rx="36" ry="10" fill="${c}"/><path d="M4 44h72c0 22-16 38-36 38S4 66 4 44z" fill="#fff" stroke="#00000014"/><path d="M14 52h52" stroke="#e0352b" stroke-width="2" opacity=".5"/><path d="M28 82h24l-3 8H31z" fill="#eee"/><g fill="#fff" opacity=".9"><circle cx="26" cy="42" r="3"/><circle cx="50" cy="45" r="3"/></g><path d="M30 40q6-4 12 0t12 0" stroke="#f6e7c8" stroke-width="2" fill="none"/><path d="M18 46l8-6M58 40l6 4" stroke="#3f7d3a" stroke-width="3" stroke-linecap="round"/>`;
+ else if(t==='skew')g=[0,1,2].map(i=>`<g transform="rotate(${-18+i*18} 40 90)"><path d="M40 90V8" stroke="#c8a57a" stroke-width="2.5"/>${[0,1,2,3].map(j=>`<rect x="33" y="${14+j*15}" width="14" height="12" rx="4" fill="${j%2?c:'#e9b27a'}"/>`).join('')}</g>`).join('')+`<g fill="#3a1f14" opacity=".5"><circle cx="38" cy="22" r="1"/><circle cx="43" cy="40" r="1"/></g>`;
+ else if(t==='neck')g=`<ellipse cx="40" cy="74" rx="36" ry="12" fill="#fff" stroke="#00000014"/>${[[22,66],[36,62],[50,66],[30,72],[46,73],[58,70]].map(([x,y])=>`<rect x="${x-7}" y="${y-6}" width="15" height="10" rx="5" fill="${c}" transform="rotate(${x%3*12-10} ${x} ${y})"/>`).join('')}<g fill="#e0352b"><circle cx="28" cy="60" r="1.6"/><circle cx="48" cy="61" r="1.6"/><circle cx="40" cy="70" r="1.6"/></g>`;
+ else if(t==='box')g=`<path d="M14 40h52l-6 50H20z" fill="#e0352b"/><path d="M14 40h52l-1.4 10H15.4z" fill="#b8261e"/>${[18,26,34,42,50,58].map((x,i)=>`<rect x="${x}" y="${12+i%3*6}" width="7" height="${34-i%3*6}" rx="3" fill="${i%2?c:'#f3c64b'}" transform="rotate(${i*4-10} ${x} 40)"/>`).join('')}<text x="40" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">鸡柳</text>`;
+ else if(t==='burger')g=`<path d="M10 48a30 22 0 0 1 60 0z" fill="${c}"/><g fill="#fff4d6"><ellipse cx="28" cy="34" rx="2" ry="1"/><ellipse cx="44" cy="30" rx="2" ry="1"/><ellipse cx="52" cy="38" rx="2" ry="1"/></g><path d="M8 50h64l-4 6H12z" fill="#6aa84f"/><rect x="10" y="55" width="60" height="9" rx="4" fill="#8a4a2b"/><path d="M8 66h64" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/><rect x="10" y="68" width="60" height="12" rx="6" fill="${c}"/>`;
+ else if(t==='crepe')g=`<path d="M12 80L40 10l28 70z" fill="${c}"/><path d="M12 80L40 10l28 70z" fill="none" stroke="#c98d2f" stroke-width="2"/><path d="M20 62l40 0M26 46l28 0" stroke="#fff3c8" stroke-width="5" stroke-linecap="round"/><path d="M24 70h32" stroke="#6aa84f" stroke-width="3" stroke-linecap="round"/><g fill="#7a4a1f" opacity=".35"><circle cx="34" cy="54" r="1.4"/><circle cx="46" cy="58" r="1.4"/><circle cx="40" cy="40" r="1.4"/></g><rect x="22" y="78" width="36" height="14" rx="2" fill="#fff" stroke="#00000014"/>`;
+ else if(t==='cutlet')g=`<ellipse cx="40" cy="52" rx="36" ry="30" fill="${c}"/><ellipse cx="40" cy="52" rx="36" ry="30" fill="none" stroke="#b87425" stroke-width="2"/>${[[24,40],[40,34],[56,44],[30,60],[48,62],[38,50],[60,58],[20,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#f3c27a"/>`).join('')}<path d="M54 24l14-10" stroke="#c8a57a" stroke-width="3" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 80 100" aria-hidden="true">${g}</svg>`}
 let sk='food',mood=null,pick=null;
 function snR(){$$('[data-sk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sk===sk));
   $('#sMood').innerHTML=MOOD[sk].map(([k,l])=>`<button class="chip" data-md="${k}" aria-pressed="${mood===k}">${l}</button>`).join('');
   const L=SN[sk].filter(x=>!mood||x[5].split(' ').includes(mood));
-  $('#sRes').innerHTML=L.map(([br,ko,m,d,p])=>`<div class="si ${pick===m?'pick':''}"><span class="br"><span class="zh">${br}</span> · ${ko}</span><b class="zh">${m}</b><p>${d}</p><div class="ft"><span>약 ¥${p}</span><button class="btn sm" data-sorder="${m}">${sk==='drink'?'주문 카드 만들기':'주문 카드'}</button></div></div>`).join('');
+  $('#sRes').innerHTML=L.map(([br,ko,m,d,p,,il])=>`<div class="si ${pick===m?'pick':''}"><div class="ill" style="background:${tint(il.split(':')[1])}">${ill(il)}</div><span class="br"><span class="zh">${br}</span> · ${ko}</span><b class="zh">${m}</b><p>${d}</p><div class="ft"><span>약 ¥${p}</span><button class="btn sm" data-sorder="${m}">${sk==='drink'?'주문 카드 만들기':'주문 카드'}</button></div></div>`).join('');
   $('#bldWrap').style.display=sk==='drink'?'':'none'}
 $('#v-food').addEventListener('click',e=>{const a=e.target.closest('[data-sk]');if(a){sk=a.dataset.sk;mood=null;pick=null;snR();return}
   const m=e.target.closest('[data-md]');if(m){mood=mood===m.dataset.md?null:m.dataset.md;pick=null;snR();return}
