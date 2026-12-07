@@ -559,7 +559,7 @@ body.intro .scene *{animation-play-state:paused}
   <div id="restaurants">
     <div id="cityPick" class="ftop">
       <h2>도시별 맛집</h2>
-      <p class="sub" style="margin-top:6px">여행할 도시를 고르면 그 도시 맛집만 보여 준다. 오래 영업해 온 현지 명소 위주.</p>
+      <p class="sub" style="margin-top:6px">여행할 도시를 고르면 그 도시 맛집만 보여 준다. 오래 영업해 온 현지 명소 위주. 자리에 앉으면 대부분 테이블 QR로 주문한다.</p>
       <div class="cgrid" id="cGrid"></div>
     </div>
     <div id="cityView" class="ftop" hidden>
@@ -576,6 +576,8 @@ body.intro .scene *{animation-play-state:paused}
 
 
   <style>
+  .qro{border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,30px);margin-bottom:16px;display:grid;gap:14px}.qro-h h3{font-size:21px}.qro-h p{margin-top:6px;font-size:15px}
+  .qro-s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}@media(max-width:700px){.qro-s{grid-template-columns:1fr}}
   .snk{background:var(--fill);border-radius:28px;padding:clamp(20px,3vw,32px)}
   .sres{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:16px}
   .si{background:var(--card);border-radius:20px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
@@ -595,6 +597,17 @@ body.intro .scene *{animation-play-state:paused}
   </style>
   <div class="sec" id="snack">
     <header><h2>배달·간식·음료 추천</h2><p class="sub">식당 말고 진짜 현지인처럼. 체인점이라 도시 어디서든 메이투안 배달로 시킬 수 있는 메뉴 위주.</p></header>
+    <div class="qro">
+      <div class="qro-h"><h3>중국은 주문도 QR로</h3><p class="sub">카페·식당 대부분이 직원에게 말로 주문하지 않고, 테이블이나 카운터의 QR을 찍어 휴대폰으로 주문·결제한다(扫码点餐).</p></div>
+      <ol class="ast qro-s">
+        <li><div><b>테이블·카운터의 QR 스캔</b><p>위챗이나 알리페이로 찍으면 가게 미니프로그램 메뉴가 열린다. 따로 앱 설치 필요 없음.</p></div></li>
+        <li><div><b>메뉴와 옵션 고르기</b><p>음료는 사이즈(杯型)·온도(温度)·당도(糖度)를 고르는 화면이 나온다. 아래 주문 카드의 옵션 글자를 그대로 찾아 누르면 된다.</p></div></li>
+        <li><div><b>매장·포장 선택 후 결제</b><p>堂食(매장)·打包(포장) 또는 카페는 到店自取(매장 픽업)·外送(배달) 중 선택.</p></div></li>
+        <li><div><b>주문번호 보고 대기</b><p>결제하면 取餐号(픽업 번호)가 뜬다. 화면에 번호가 뜨거나 불리면 받으러 가기.</p></div></li>
+      </ol>
+      <p class="tiny">인기 카페는 줄 서기 전에 미니프로그램으로 미리 주문해 두고 픽업만 하는 경우가 많다. QR이 어려우면 아래 주문 카드를 직원에게 보여 주기.</p>
+      <div class="phr" id="qrPh"></div>
+    </div>
     <div class="snk">
       <div class="row"><button class="chip" data-sk="food" aria-pressed="true">간식·배달</button><button class="chip" data-sk="drink" aria-pressed="false">카페 음료</button><span style="flex:1"></span><button class="btn sm pri" id="sRand">아무거나 하나</button></div>
       <div class="fl" id="sMood" style="margin-top:12px"></div>
@@ -1193,6 +1206,7 @@ $('#bSay').addEventListener('click',()=>say('我要一杯'+$('#bOut').textConten
 /* ---------- 교통·보조배터리·긴급 문장 ---------- */
 const phRow=([z,p,k])=>`<div class="ph"><div><b>${k}</b><span class="zh" style="color:var(--ink)">${z}</span><i>${p}</i></div><button class="btn sm" data-card="${z}|${k}">카드</button><button class="say" data-say="${z}" aria-label="듣기">${spk}</button></div>`;
 $('#trPh').innerHTML=[['去天安门坐几号线？','qù Tiān’ānmén zuò jǐ hào xiàn?','천안문 가려면 몇 호선 타요?'],['检票口在哪儿？','jiǎnpiàokǒu zài nǎr?','개찰구 어디예요?'],['人工通道在哪儿？','réngōng tōngdào zài nǎr?','직원 있는 통로 어디예요?'],['这是我的座位','zhè shì wǒ de zuòwèi','여기 제 자리예요']].map(phRow).join('');
+$('#qrPh').innerHTML=[['可以扫码点餐吗？','kěyǐ sǎomǎ diǎncān ma?','QR로 주문하면 되나요?'],['我不会用小程序，可以直接点吗？','wǒ bú huì yòng xiǎochéngxù, kěyǐ zhíjiē diǎn ma?','미니프로그램을 못 써서요, 직접 주문돼요?'],['我的取餐号是这个','wǒ de qǔcān hào shì zhège','제 픽업 번호 이거예요']].map(phRow).join('');
 $('#pwPh').innerHTML=[['哪里可以借充电宝？','nǎlǐ kěyǐ jiè chōngdiànbǎo?','보조배터리 어디서 빌려요?'],['充电宝可以在这里还吗？','chōngdiànbǎo kěyǐ zài zhèlǐ huán ma?','여기서 반납돼요?']].map(phRow).join('');
 $('#sosPh').innerHTML=[['请带我去医院','qǐng dài wǒ qù yīyuàn','병원에 데려가 주세요'],['我不舒服','wǒ bù shūfu','몸이 안 좋아요'],['我发烧了','wǒ fāshāo le','열이 나요'],['我肚子疼','wǒ dùzi téng','배가 아파요'],['这里疼','zhèlǐ téng','여기가 아파요'],['我对这个药过敏','wǒ duì zhège yào guòmǐn','이 약에 알레르기가 있어요'],['有会说英语的医生吗？','yǒu huì shuō Yīngyǔ de yīshēng ma?','영어 하는 의사 있어요?'],['我的护照丢了','wǒ de hùzhào diū le','여권을 잃어버렸어요']].map(phRow).join('');
 
