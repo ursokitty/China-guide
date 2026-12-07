@@ -1242,7 +1242,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector
 {const box=$('#lanterns');if(box){const N=innerWidth<600?7:12;let h='';
 for(let i=0;i<N;i++){const sz=16+Math.random()*26,dur=16+Math.random()*16,del=-Math.random()*dur,x=Math.random()*96,op=.45+sz/42*.5,sw=3+Math.random()*3,bl=sz<22?'filter:blur(1px);':'';
 h+=`<div class="lt" style="left:${x}%;width:${sz}px;opacity:${op.toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;${bl}"><svg viewBox="0 0 40 52" style="animation-duration:${sw.toFixed(1)}s"><use href="#lant"/></svg></div>`}
-box.innerHTML=h}}
+box.innerHTML=h;if(matchMedia('(prefers-reduced-motion: reduce)').matches)box.querySelectorAll('.lt').forEach(l=>l.style.transform=`translateY(-${(160+Math.random()*640).toFixed(0)}px)`)}}
 
 /* ---------- 시작 ---------- */
 snR();bR();simR();cardsR();phR();fxR();filtersR();foodR();dictR();ckR();tR();planR();cqR();route();
