@@ -167,6 +167,10 @@ body.intro .scene *{animation-play-state:paused}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .phone{width:min(300px,100%);aspect-ratio:9/17;margin:0 auto;border-radius:44px;background:#0d0d10;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),inset 0 0 0 1px #333}
 .phone .scr{height:100%;border-radius:35px;background:#fff;color:#111;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.qw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px;max-width:460px}
+.qi{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-decoration:none;color:inherit;box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 20px -14px rgba(160,40,40,.35);transition:transform .15s}
+.qi:active{transform:scale(.97)}.qi small{font-size:13px;color:var(--sub);font-weight:600}.qi b{font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.qi span{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qi .bar{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.qi .bar i{display:block;height:100%;background:var(--red)}
 .grp{margin-top:28px}.grp h2{font-size:15px;color:var(--sub);font-weight:700;margin-bottom:10px;letter-spacing:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .tile{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--fill);text-decoration:none;color:inherit;transition:transform .15s}
@@ -182,6 +186,7 @@ body.intro .scene *{animation-play-state:paused}
       <h1>중국은 앱으로<br>움직인다</h1>
       <p>택시, 배달, 맛집, 결제까지 모두 탭 한 번으로 쉽게 익히세요.</p>
       <div class="row"><a class="btn pri" href="#sim">앱 연습 시작</a><a class="btn" href="#check">출국 전 체크리스트</a></div>
+      <div class="qw" id="qw" aria-label="바로가기"></div>
     </div>
     <div class="phone hp" aria-hidden="true"><div class="scr">
       <div class="hbar"><span>9:41</span><span class="hbi"><i></i><i></i><i></i></span></div>
@@ -838,7 +843,7 @@ function route(){const h=location.hash.slice(1)||'home';let v,sub;
   const sn=$('#v-'+v+' .subnav');if(sn)sn.innerHTML=SUBS[v].map(([id,l])=>`<a href="#${id}"${id===sub?' aria-current="page"':''}>${l}</a>`).join('');
   SUBS[v].forEach(([id])=>{const el=document.getElementById(id);if(el)el.hidden=id!==sub});
   window.scrollTo(0,0);
-  if(v==='map')drawMap();if(v==='culture')drawGcj()}
+  if(v==='map')drawMap();if(v==='culture')drawGcj();if(v==='home'&&typeof homeW==='function')homeW()}
 addEventListener('hashchange',route);
 
 /* ---------- 시뮬레이터 ---------- */
@@ -969,7 +974,7 @@ async function fxLoad(){const src=[
   async()=>{const j=await (await fetch('https://open.er-api.com/v6/latest/CNY')).json();return {r:j.rates.KRW,d:new Date(j.time_last_update_unix*1000).toLocaleDateString('sv-SE')}}];
   for(const f of src){try{const v=await f();if(v.r>50&&v.r<1000){fxAuto=v;break}}catch(e){}}
   if(fxMan===null)$('#fxR').value=fxAuto?fxAuto.r.toFixed(2):200;
-  fxStat();fxR()}
+  fxStat();fxR();homeW()}
 if(fxMan!==null)$('#fxR').value=fxMan;
 $('#fxR').addEventListener('input',()=>{const v=+$('#fxR').value;if(v>0){fxMan=v;LS.set('fxman',v)}fxStat()});
 $('#fxAuto').addEventListener('click',()=>{fxMan=null;try{localStorage.removeItem('cn1-fxman')}catch(e){}$('#fxR').value=fxAuto?fxAuto.r.toFixed(2):200;fxStat();fxR()});
@@ -1242,6 +1247,19 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector
 for(let i=0;i<N;i++){const sz=12+Math.random()*16,dur=26+Math.random()*18,del=-Math.random()*dur,mob=innerWidth<760,x=mob?(i%2?80+Math.random()*14:Math.random()*6):Math.random()*96,op=.2+sz/28*.22,sw=4+Math.random()*3,bl='';
 h+=`<div class="lt" style="left:${x}%;width:${sz}px;opacity:${op.toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;${bl}"><svg viewBox="0 0 30 40" style="animation-duration:${sw.toFixed(1)}s"><use href="#lant"/></svg></div>`}
 box.innerHTML=h;if(matchMedia('(prefers-reduced-motion: reduce)').matches)box.querySelectorAll('.lt').forEach(l=>l.style.transform=`translateY(-${(160+Math.random()*640).toFixed(0)}px)`)}}
+
+
+/* ---------- 홈 바로가기 ---------- */
+function homeW(){const el=$('#qw');if(!el)return;
+  const r=+$('#fxR').value||200,fxTxt=fxMan!==null?'직접 입력한 환율':fxAuto?`${fxAuto.d} 기준`:'기본값';
+  const items=plan.flatMap(d=>d.items.map(it=>({...it,d:d.d})));const nx=items[0];
+  const total=CK.reduce((a,g)=>a+g[1].length,0),done=Object.values(ckd).filter(Boolean).length,pct=Math.round(done/total*100);
+  const nc=myCards.length,nf=fav.length;
+  el.innerHTML=`<a class="qi" href="#fx"><small>오늘 환율</small><b>¥1 = ${r.toFixed(r%1?2:0)}원</b><span>${fxTxt}</span></a>
+  <a class="qi" href="#plan"><small>내 일정</small><b>${items.length?esc(nx.p):'일정 없음'}</b><span>${items.length?`${esc(nx.d)} ${esc(nx.t)} · 총 ${items.length}개`:'눌러서 일정 만들기'}</span></a>
+  <a class="qi" href="#check"><small>출국 준비</small><b>${pct}% 완료</b><div class="bar"><i style="width:${pct}%"></i></div></a>
+  <a class="qi" href="${nf?'#restaurants':'#show'}"><small>${nf?'저장한 맛집':'내 보여주기 카드'}</small><b>${nf?nf+'곳':nc+'장'}</b><span>${nf?'♥ 표시한 곳 모아 보기':'호텔 주소 등 저장'}</span></a>`}
+$('#qw').addEventListener('click',e=>{const a=e.target.closest('a[href="#restaurants"]');if(a&&fav.length){F={c:'fav',t:'all',p:'all',s:'all'};filtersR();foodR()}});
 
 /* ---------- 시작 ---------- */
 snR();bR();simR();cardsR();phR();fxR();filtersR();foodR();dictR();ckR();tR();planR();cqR();route();
