@@ -119,16 +119,23 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 <main>
 <section class="view" id="v-home">
 <style>
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 0}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:36px 0 0}
 .hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
 .hero p{margin-top:16px;font-size:17px;color:var(--sub);max-width:30em}
 .hero .row{margin-top:24px}
-.hero .phone{width:230px;border-radius:40px;padding:9px}
-.hero .scr{justify-content:center;align-items:center;text-align:center;padding:24px}
-.hero .scr small{font-size:12px;color:#8b95a1}
-.hero .scr b{font-size:30px;line-height:1.25;margin:14px 0;font-weight:800}
-.hero .scr em{font-style:normal;font-size:14px;color:#4e5968;background:#f2f4f6;padding:6px 12px;border-radius:99px}
-.hero .scr::before{content:"";position:absolute;top:10px;left:50%;width:80px;height:22px;margin-left:-40px;border-radius:99px;background:#0d0d10}
+.scene{position:relative;aspect-ratio:4/3;border-radius:32px;overflow:hidden;background:#fdf3ec;box-shadow:0 30px 60px -36px rgba(160,30,30,.45);isolation:isolate}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lane{animation:lane 1.6s linear infinite}@keyframes lane{to{stroke-dashoffset:-52}}
+.pin{animation:bob 2.4s cubic-bezier(.45,0,.55,1) infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes bob{50%{transform:translateY(-12px)}}
+.pinsh{animation:sh 2.4s cubic-bezier(.45,0,.55,1) infinite;transform-box:fill-box;transform-origin:center}@keyframes sh{50%{transform:scale(.7);opacity:.35}}
+.spark{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.spark.b{animation-delay:1.2s}@keyframes tw{50%{transform:scale(.55) rotate(20deg);opacity:.5}}
+.cloud{animation:drift 18s linear infinite}@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(480px)}}
+.fc{position:absolute;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#191f28;border-radius:14px;padding:8px 12px 8px 8px;font-size:13px;font-weight:700;box-shadow:0 10px 24px -12px rgba(120,20,20,.35);white-space:nowrap;animation:fl 5s ease-in-out infinite,fin .7s cubic-bezier(.2,.8,.2,1) backwards}
+.fc i{width:26px;height:26px;border-radius:8px;background:var(--red);color:#fff;font-style:normal;display:grid;place-items:center;font-size:13px}
+.fc small{display:block;font-size:11px;font-weight:500;color:#6b7684}
+.fc.a{top:7%;left:5%;animation-delay:0s,.4s}.fc.b{top:7%;right:5%;animation-delay:1.6s,.7s}.fc.c{bottom:8%;left:6%;animation-delay:.8s,1s}
+@keyframes fl{50%{transform:translateY(-8px)}}@keyframes fin{from{opacity:0;transform:translateY(14px) scale(.9)}}
+body.intro .scene *{animation-play-state:paused}
 .tile{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}body.intro .tile{animation-play-state:paused}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .phone{width:min(300px,100%);aspect-ratio:9/17;margin:0 auto;border-radius:44px;background:#0d0d10;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),inset 0 0 0 1px #333}
@@ -139,7 +146,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 .tile:active{transform:scale(.98)}
 .tile{justify-content:space-between;min-height:84px}.tile::after{content:"";flex:none;width:8px;height:8px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.5}.tile:hover{background:color-mix(in srgb,var(--fill) 80%,var(--ink) 6%)}
 .tile>span{display:block}.tile b{display:block;font-size:17px;color:var(--ink);margin-bottom:3px}.tile b+span{font-size:13px;color:var(--sub);display:block;line-height:1.35}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 0 0}.hero .phone{display:none}.hero p{font-size:16px;margin-top:10px}.hero .row{margin-top:16px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 0 0;gap:22px}.scene{aspect-ratio:16/12;border-radius:26px}.fc{font-size:12px;padding:6px 10px 6px 6px}.fc i{width:22px;height:22px;font-size:11px}.hero p{font-size:16px;margin-top:10px}.hero .row{margin-top:16px}}
 @media(max-width:600px){.phone{width:240px}.tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{padding:14px 14px 14px 16px;min-height:88px;align-items:flex-start}.tile::after{margin-top:8px}.grp{margin-top:22px}}
 </style>
 <div class="wrap">
@@ -149,11 +156,30 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
       <p>택시, 배달, 맛집, 결제까지 전부 휴대폰 안. 출국 전에 미리 눌러 보고, 현지에서는 화면 하나로 말 대신 보여주는 여행 도우미.</p>
       <div class="row"><a class="btn pri" href="#sim">앱 연습 시작</a><a class="btn" href="#check">출국 전 체크리스트</a></div>
     </div>
-    <div class="phone" aria-label="보여주기 카드 예시"><div class="scr zh">
-      <small>기사님께 보여주기</small>
-      <b>请带我去<br>这个地址</b>
-      <em>이 주소로 가 주세요</em>
-    </div></div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4ee"/><stop offset="1" stop-color="#fbe3dd"/></linearGradient>
+        <linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d63a36"/><stop offset="1" stop-color="#a8202b"/></linearGradient>
+        <path id="road" d="M-30 310 C 40 262, 110 252, 170 236 S 262 206, 306 214 S 390 230, 440 222"/></defs>
+        <rect width="400" height="300" fill="url(#sky)"/>
+        <g class="cloud" fill="#fff" opacity=".8"><ellipse cx="40" cy="52" rx="30" ry="9"/><ellipse cx="58" cy="46" rx="18" ry="9"/></g>
+        <path class="spark" d="M70 58l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#ee7b74"/>
+        <path class="spark b" d="M232 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f2a29b"/>
+        <path d="M0 205 Q90 150 205 190 T400 178 V300 H0Z" fill="#f6d2cb"/>
+        <g fill="#eba198"><path d="M288 182 Q335 160 382 182 L373 174 Q335 150 297 174Z"/><rect x="304" y="178" width="62" height="40"/><rect x="314" y="150" width="42" height="30"/><path d="M298 154 Q335 134 372 154 L364 147 Q335 128 306 147Z"/><circle cx="335" cy="128" r="6"/></g>
+        <g fill="#fbe9e4"><rect x="314" y="190" width="10" height="9"/><rect x="330" y="190" width="10" height="9"/><rect x="346" y="190" width="10" height="9"/></g>
+        <path d="M0 230 Q120 200 260 222 T400 214 V300 H0Z" fill="#f1c0b8"/>
+        <use href="#road" fill="none" stroke="url(#rd)" stroke-width="54" stroke-linecap="round"/>
+        <use href="#road" class="lane" fill="none" stroke="#fdf3ec" stroke-width="3.5" stroke-dasharray="16 10" stroke-linecap="round"/>
+        <g><rect x="-13" y="-8" width="26" height="16" rx="5" fill="#fff"/><rect x="-5" y="-6" width="10" height="12" rx="2" fill="#2b2f36"/><circle cx="12" cy="-5" r="1.6" fill="#ffd66b"/><circle cx="12" cy="5" r="1.6" fill="#ffd66b"/>
+          <animateMotion dur="8s" repeatCount="indefinite" rotate="auto"><mpath href="#road"/></animateMotion></g>
+        <ellipse class="pinsh" cx="176" cy="226" rx="20" ry="5" fill="#7a1b1b" opacity=".25"/>
+        <g class="pin"><path d="M176 220 C166 204 138 184 138 156 C138 134 155 118 176 118 C197 118 214 134 214 156 C214 184 186 204 176 220Z" fill="#c8262d"/><circle cx="176" cy="156" r="15" fill="#fdf3ec"/></g>
+      </svg>
+      <div class="fc a"><i>车</i><span>기사 배정 완료<small>3분 후 도착</small></span></div>
+      <div class="fc b"><i>✓</i><span>결제 완료<small>¥25.00</small></span></div>
+      <div class="fc c"><i>茶</i><span>밀크티 주문<small>少冰 · 三分糖</small></span></div>
+    </div>
   </div>
   <div class="grp"><h2>현지에서 바로</h2><div class="tiles"><a class="tile" style="animation-delay:0.18s" href="#sim"><span><b>앱 연습</b><span>택시·배달·맛집·결제</span></span></a><a class="tile" style="animation-delay:0.22s" href="#airport"><span><b>공항 택시</b><span>타는 곳과 뒷번호</span></span></a><a class="tile" style="animation-delay:0.26s" href="#transit"><span><b>지하철·고속철</b><span>교통 QR과 기차표 읽기</span></span></a><a class="tile" style="animation-delay:0.29s" href="#power"><span><b>보조배터리 대여</b><span>QR로 빌리고 아무 데나 반납</span></span></a><a class="tile" style="animation-delay:0.33s" href="#show"><span><b>보여주기 카드</b><span>큰 한자로 내밀기</span></span></a><a class="tile" style="animation-delay:0.36s" href="#talk"><span><b>발음 듣기</b><span>상황별 문장</span></span></a><a class="tile" style="animation-delay:0.40s" href="#fx"><span><b>환율 계산기</b><span>위안 × 200</span></span></a><a class="tile" style="animation-delay:0.43s" href="#sos"><span><b>긴급 상황</b><span>여권 분실·병원·긴급번호</span></span></a></div></div><div class="grp"><h2>먹기</h2><div class="tiles"><a class="tile" style="animation-delay:0.47s" href="#restaurants"><span><b>도시별 맛집</b><span>12개 도시 33곳</span></span></a><a class="tile" style="animation-delay:0.50s" href="#snack"><span><b>간식·음료</b><span>배달 메뉴와 음료 주문</span></span></a><a class="tile" style="animation-delay:0.54s" href="#dict"><span><b>메뉴 한자</b><span>메뉴판 읽는 법</span></span></a><a class="tile" style="animation-delay:0.57s" href="#map"><span><b>맛집 지도</b><span>고덕지도 연결</span></span></a></div></div><div class="grp"><h2>출국 준비</h2><div class="tiles"><a class="tile" style="animation-delay:0.61s" href="#check"><span><b>체크리스트</b><span>결제·인터넷·앱</span></span></a><a class="tile" style="animation-delay:0.64s" href="#holiday"><span><b>연휴 피하기</b><span>2027 중국 연휴 달력</span></span></a><a class="tile" style="animation-delay:0.68s" href="#test"><span><b>성향 테스트</b><span>나에게 맞는 도시</span></span></a><a class="tile" style="animation-delay:0.71s" href="#plan"><span><b>일정 플래너</b><span>날짜별 계획</span></span></a></div></div><div class="grp"><h2>알아두기</h2><div class="tiles"><a class="tile" style="animation-delay:0.75s" href="#articles"><span><b>사회문화 해설</b><span>결제·실명제·방화벽</span></span></a><a class="tile" style="animation-delay:0.78s" href="#shock"><span><b>문화 충격</b><span>처음 가면 놀라는 것들</span></span></a><a class="tile" style="animation-delay:0.82s" href="#cquiz"><span><b>문화 퀴즈</b><span>여덟 문제</span></span></a></div></div>
 </div>
@@ -1158,6 +1184,7 @@ const SHK=[['식당에서 찬물 대신 뜨거운 물','따뜻한 물을 몸에 
 $('#shk').innerHTML=SHK.map(([t,a],i)=>`<button class="sc" data-sc="${i}" aria-expanded="false"><b>${t}</b><span class="q">눌러서 이유 보기</span><span class="a">${a}</span></button>`).join('');
 $('#shk').addEventListener('click',e=>{const c=e.target.closest('.sc');if(!c)return;const on=c.classList.toggle('on');c.setAttribute('aria-expanded',on)});
 
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.scene svg').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
 /* ---------- 시작 ---------- */
 snR();bR();simR();cardsR();phR();fxR();filtersR();foodR();dictR();ckR();tR();planR();cqR();route();
 if(tts)speechSynthesis.getVoices();
