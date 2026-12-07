@@ -121,8 +121,7 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="lanterns" id="lanterns" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <radialGradient id="lgl" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".45" stop-color="#ff9a5a"/><stop offset="1" stop-color="#e0352b"/></radialGradient>
-  <symbol id="lant" viewBox="0 0 40 52"><ellipse cx="20" cy="30" rx="19" ry="20" fill="#ffb36b" opacity=".25"/><path d="M9 6 Q20 2 31 6 L34 40 Q20 45 6 40Z" fill="url(#lgl)"/><path d="M9 6 Q20 2 31 6" fill="none" stroke="#b8262a" stroke-width="1.6"/><path d="M15 5 L13 41 M25 5 L27 41" stroke="#c9302c" stroke-width=".8" opacity=".45"/><path d="M6 40 Q20 45 34 40" fill="none" stroke="#b8262a" stroke-width="1.6"/><ellipse cx="20" cy="45" rx="3" ry="4" fill="#ffd27a"/></symbol>
+  <symbol id="lant" viewBox="0 0 30 40"><path d="M6 3 Q15 0 24 3 L27 31 Q15 35 3 31Z" fill="currentColor"/><path d="M8 7 Q15 5 22 7 L24 28 Q15 31 6 28Z" fill="#fff" opacity=".22"/><rect x="12" y="34" width="6" height="4" rx="2" fill="currentColor" opacity=".7"/></symbol>
 </defs></svg>
 <style>
 #v-home{position:relative;isolation:isolate}
@@ -130,9 +129,9 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 .glow{position:absolute;left:0;right:0;top:-64px;height:860px;z-index:-1;overflow:hidden;pointer-events:none;background:light-dark(#fff6f4,#1a1314);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 .lanterns{position:absolute;left:0;right:0;top:-64px;height:860px;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 12%,#000 60%,transparent);mask:linear-gradient(transparent,#000 12%,#000 60%,transparent)}
 .lt{position:absolute;bottom:-80px;animation:rise linear infinite;will-change:transform}
-.lt svg{display:block;width:100%;height:auto;animation:sway ease-in-out infinite alternate;transform-origin:50% 0;filter:drop-shadow(0 0 10px rgba(255,150,80,.55))}
+.lt svg{display:block;width:100%;height:auto;color:#e0352b;animation:sway ease-in-out infinite alternate;transform-origin:50% 0}
 @keyframes rise{from{transform:translateY(0)}to{transform:translateY(-980px)}}
-@keyframes sway{from{transform:translateX(-10px) rotate(-5deg)}to{transform:translateX(10px) rotate(5deg)}}
+@keyframes sway{from{transform:translateX(-6px) rotate(-3deg)}to{transform:translateX(6px) rotate(3deg)}}
 body.intro .lt,body.intro .lt svg{animation-play-state:paused}
 .glow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:light-dark(.55,.22)}
 .glow i:nth-child(1){width:520px;height:520px;left:-120px;top:20px;background:#ffd6d0;animation:g1 18s ease-in-out infinite alternate}
@@ -1239,9 +1238,9 @@ $('#shk').addEventListener('click',e=>{const c=e.target.closest('.sc');if(!c)ret
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.scene svg').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
 
 /* ---------- 풍등 ---------- */
-{const box=$('#lanterns');if(box){const N=innerWidth<600?7:12;let h='';
-for(let i=0;i<N;i++){const sz=16+Math.random()*26,dur=16+Math.random()*16,del=-Math.random()*dur,x=Math.random()*96,op=.45+sz/42*.5,sw=3+Math.random()*3,bl=sz<22?'filter:blur(1px);':'';
-h+=`<div class="lt" style="left:${x}%;width:${sz}px;opacity:${op.toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;${bl}"><svg viewBox="0 0 40 52" style="animation-duration:${sw.toFixed(1)}s"><use href="#lant"/></svg></div>`}
+{const box=$('#lanterns');if(box){const N=innerWidth<600?5:8;let h='';
+for(let i=0;i<N;i++){const sz=12+Math.random()*16,dur=26+Math.random()*18,del=-Math.random()*dur,mob=innerWidth<760,x=mob?(i%2?80+Math.random()*14:Math.random()*6):Math.random()*96,op=.2+sz/28*.22,sw=4+Math.random()*3,bl='';
+h+=`<div class="lt" style="left:${x}%;width:${sz}px;opacity:${op.toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;${bl}"><svg viewBox="0 0 30 40" style="animation-duration:${sw.toFixed(1)}s"><use href="#lant"/></svg></div>`}
 box.innerHTML=h;if(matchMedia('(prefers-reduced-motion: reduce)').matches)box.querySelectorAll('.lt').forEach(l=>l.style.transform=`translateY(-${(160+Math.random()*640).toFixed(0)}px)`)}}
 
 /* ---------- 시작 ---------- */
