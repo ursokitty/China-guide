@@ -14,7 +14,7 @@
    TYPE/LAYOUT Pretendard 네 단계 크기, 상단 탭 + 화면 단위 전환, 600px 아래 한 줄 쌓기 */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111114);--ink:light-dark(#191f28,#f2f3f5);--sub:light-dark(#6b7684,#9aa0aa);--line:light-dark(#e5e8eb,#2a2b31);--fill:light-dark(#f2f4f6,#1c1d22);--card:light-dark(#fff,#18191d);--red:#e0352b;--redbg:light-dark(#fdeceb,#3a1715);--ok:light-dark(#1b8f5a,#4cc38a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
 h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;letter-spacing:-.02em}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
 p{margin:0}.sub{color:var(--sub)}.zh{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
@@ -29,7 +29,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .box{background:var(--fill);border-radius:20px;padding:20px}
 .view{display:none;padding-bottom:80px}.view.on{display:block}
-.sec{padding-top:40px;padding-bottom:8px}.sec>header{margin-bottom:18px}.sec>header p{margin-top:6px}
+.sec{padding-top:24px;padding-bottom:8px}
+.subnav{position:sticky;top:61px;z-index:10;background:var(--bg);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}.subnav::-webkit-scrollbar{display:none}.subnav:empty{display:none}
+.subnav a{flex:none;min-height:38px;padding:0 14px;border-radius:99px;background:var(--fill);color:var(--sub);font-weight:600;font-size:15px;display:flex;align-items:center;text-decoration:none}
+.subnav a[aria-current=page]{background:var(--ink);color:var(--bg)}.sec>header{margin-bottom:18px}.sec>header p{margin-top:6px}
 .tiny{font-size:13px;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -47,20 +50,21 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:600px){.top .wrap{gap:10px}.logo span{display:none}.nav a{padding:8px 10px}}
 </style>
 <nav class="top"><div class="wrap">
-  <a class="logo" href="#tools"><i class="zh">中</i><span>처음 중국</span></a>
+  <a class="logo" href="#home"><i class="zh">中</i><span>처음 중국</span></a>
   <div class="nav" id="nav">
-    <a href="#tools">실전 도구</a><a href="#food">맛집</a><a href="#map">지도</a><a href="#prep">여행 준비</a><a href="#culture">사회문화</a>
+    <a href="#home">홈</a><a href="#tools">실전 도구</a><a href="#food">맛집</a><a href="#map">지도</a><a href="#prep">여행 준비</a><a href="#culture">사회문화</a>
   </div>
 </div></nav>
 
 <!-- ================= 실전 도구 ================= -->
 <main>
-<section class="view" id="v-tools">
+<section class="view" id="v-home">
 <style>
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px 0 24px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 0}
 .hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
 .hero p{margin-top:16px;font-size:17px;color:var(--sub);max-width:30em}
 .hero .row{margin-top:24px}
+.hero .phone{width:210px;border-radius:36px;padding:8px}.hero .phone .scr{border-radius:29px}.hero .scr b{font-size:28px}
 .phone{width:min(300px,100%);aspect-ratio:9/17;margin:0 auto;border-radius:44px;background:#0d0d10;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),inset 0 0 0 1px #333}
 .phone .scr{height:100%;border-radius:35px;background:#fff;color:#111;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .hero .scr{justify-content:center;align-items:center;text-align:center;padding:24px}
@@ -68,21 +72,21 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .hero .scr b{font-size:34px;line-height:1.25;margin:14px 0;font-weight:800}
 .hero .scr em{font-style:normal;font-size:14px;color:#4e5968;background:#f2f4f6;padding:6px 12px;border-radius:99px}
 .hero .scr::before{content:"";position:absolute;top:10px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:99px;background:#0d0d10}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
-.stats div{background:var(--fill);border-radius:16px;padding:14px}.stats b{display:block;font-size:20px}.stats span{font-size:13px;color:var(--sub)}
-@media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px;padding-top:28px}.phone{width:240px}}
+.grp{margin-top:28px}.grp h2{font-size:15px;color:var(--sub);font-weight:700;margin-bottom:10px;letter-spacing:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tile{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--fill);text-decoration:none;color:inherit;transition:transform .15s}
+.tile:active{transform:scale(.98)}
+.tile i{flex:none;width:44px;height:44px;border-radius:13px;background:var(--card);color:var(--red);font-style:normal;font-weight:800;font-size:21px;display:grid;place-items:center}
+.tile>span{display:block}.tile b{display:block;font-size:16px;color:var(--ink)}.tile b+span{font-size:13px;color:var(--sub);display:block;line-height:1.35}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 0 0}.hero .phone{display:none}.hero p{font-size:16px;margin-top:10px}.hero .row{margin-top:16px}}
+@media(max-width:600px){.phone{width:240px}.tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}.grp{margin-top:22px}}
 </style>
 <div class="wrap">
   <div class="hero">
     <div>
       <h1>중국은 앱으로 움직인다</h1>
       <p>택시, 배달, 맛집, 결제까지 전부 휴대폰 안. 출국 전에 미리 눌러 보고, 현지에서는 화면 하나로 말 대신 보여주는 여행 도우미.</p>
-      <div class="row"><a class="btn pri" href="#sim">앱 연습 시작</a><a class="btn" href="#prep">출국 전 체크리스트</a></div>
-      <div class="stats">
-        <div><b>3종</b><span>앱 흐름 연습</span></div>
-        <div><b>40+</b><span>상황별 문장</span></div>
-        <div><b>13곳</b><span>도시별 맛집</span></div>
-      </div>
+      <div class="row"><a class="btn pri" href="#sim">앱 연습 시작</a><a class="btn" href="#check">출국 전 체크리스트</a></div>
     </div>
     <div class="phone" aria-label="보여주기 카드 예시"><div class="scr zh">
       <small>기사님께 보여주기</small>
@@ -90,8 +94,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
       <em>이 주소로 가 주세요</em>
     </div></div>
   </div>
+  <div class="grp"><h2>현지에서 바로</h2><div class="tiles"><a class="tile" href="#sim"><i class="zh">练</i><span><b>앱 연습</b><span>디디·메이투안·다중뎬핑</span></span></a><a class="tile" href="#airport"><i class="zh">机</i><span><b>공항 택시</b><span>타는 곳과 뒷번호</span></span></a><a class="tile" href="#show"><i class="zh">卡</i><span><b>보여주기 카드</b><span>큰 한자로 내밀기</span></span></a><a class="tile" href="#talk"><i class="zh">声</i><span><b>발음 듣기</b><span>상황별 문장</span></span></a><a class="tile" href="#fx"><i class="zh">¥</i><span><b>환율 계산기</b><span>위안 × 200</span></span></a></div></div><div class="grp"><h2>먹기</h2><div class="tiles"><a class="tile" href="#restaurants"><i class="zh">食</i><span><b>도시별 맛집</b><span>베이징·상하이·청두·시안</span></span></a><a class="tile" href="#snack"><i class="zh">饮</i><span><b>간식·음료</b><span>배달 메뉴와 음료 주문</span></span></a><a class="tile" href="#dict"><i class="zh">字</i><span><b>메뉴 한자</b><span>辣·牛肉·炒</span></span></a><a class="tile" href="#map"><i class="zh">图</i><span><b>맛집 지도</b><span>고덕지도 연결</span></span></a></div></div><div class="grp"><h2>출국 준비</h2><div class="tiles"><a class="tile" href="#check"><i class="zh">备</i><span><b>체크리스트</b><span>결제·인터넷·앱</span></span></a><a class="tile" href="#test"><i class="zh">测</i><span><b>성향 테스트</b><span>나에게 맞는 도시</span></span></a><a class="tile" href="#plan"><i class="zh">程</i><span><b>일정 플래너</b><span>날짜별 계획</span></span></a></div></div><div class="grp"><h2>알아두기</h2><div class="tiles"><a class="tile" href="#articles"><i class="zh">文</i><span><b>사회문화 해설</b><span>결제·실명제·좌표</span></span></a><a class="tile" href="#cquiz"><i class="zh">问</i><span><b>문화 퀴즈</b><span>다섯 문제</span></span></a></div></div>
 </div>
+</section>
 
+<section class="view" id="v-tools">
+<div class="subnav wrap"></div>
 <!-- 시뮬레이터 -->
 <style>
 .simgrid{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
@@ -263,8 +271,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 
 <!-- ================= 맛집 ================= -->
 <section class="view" id="v-food">
+<div class="subnav wrap"></div>
 <style>
-.ftop{padding:36px 0 0}
+.ftop{padding:24px 0 0}
 .filters{display:grid;gap:10px;margin:20px 0}
 .fl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fl::-webkit-scrollbar{display:none}.fl .chip{flex:none}
 .fl small{flex:none;align-self:center;width:44px;font-size:13px;color:var(--sub);font-weight:600}
@@ -289,6 +298,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .dw b{font-size:26px;display:block;line-height:1.2}.dw i{font-style:normal;color:var(--red);font-size:13px}.dw span{display:block;font-size:14px;color:var(--sub)}
 </style>
 <div class="wrap">
+  <div id="restaurants">
   <div class="ftop">
     <h2>도시별 맛집</h2>
     <p class="sub" style="margin-top:6px">오래 영업해 온 현지 명소 위주. 대표 메뉴를 누르면 주문용 카드가 열린다.</p>
@@ -301,6 +311,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
   </div>
   <div class="rlist" id="rList"></div>
   <p class="tiny" style="margin-top:12px">1인 가격은 대략적인 기준. 영업시간·지점 변동은 방문 전 앱에서 확인.</p>
+  </div>
 
 
   <style>
@@ -378,6 +389,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 
 <!-- ================= 여행 준비 ================= -->
 <section class="view" id="v-prep">
+<div class="subnav wrap"></div>
 <style>
 .ck{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
 .ckg h3{font-size:15px;color:var(--sub);margin:22px 0 8px}
@@ -405,7 +417,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:600px){.city .zh{font-size:48px}}
 </style>
 <div class="wrap">
-  <div class="sec">
+  <div class="sec" id="check">
     <header><h2>출국 전 체크리스트</h2><p class="sub">결제와 인터넷만 해결되면 나머지는 현지에서도 된다. 위에서부터 순서대로.</p></header>
     <div class="ck"><div class="ckg" id="ckList"></div>
       <aside class="pbox"><small style="opacity:.7">준비 진행률</small><b id="ckP">0%</b><div class="bar"><i id="ckBar" style="width:0"></i></div><p id="ckM" style="opacity:.8;font-size:14px"></p></aside>
@@ -428,8 +440,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 
 <!-- ================= 사회문화 ================= -->
 <section class="view" id="v-culture">
+<div class="subnav wrap"></div>
 <style>
-.lead{padding:40px 0 10px;max-width:760px}
+.lead{padding:24px 0 10px;max-width:760px}
 .lead h2{font-size:clamp(28px,4vw,40px)}
 .lead p{margin-top:12px;font-size:17px;color:var(--sub)}
 .arts{display:grid;gap:12px;margin-top:20px}
@@ -453,11 +466,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .cq .exp{margin-top:12px;padding:14px;border-radius:14px;background:var(--card);font-size:15px}
 </style>
 <div class="wrap">
+  <div id="articles">
   <div class="lead">
     <h2>앱 장벽 뒤의 중국 사회</h2>
     <p>현금 대신 QR, 회원가입 대신 실명 인증, 구글 지도 대신 고덕지도. 여행자가 부딪히는 불편은 대부분 중국 사회의 제도와 연결되어 있다.</p>
   </div>
   <div class="arts" id="arts"></div>
+  </div>
 
   <div class="sec cq" id="cquiz">
     <header><h2>문화 퀴즈</h2><p class="sub">다섯 문제. 고르면 바로 해설.</p></header>
@@ -490,12 +505,15 @@ $('#spd').addEventListener('input',e=>{rate=+e.target.value;$('#spdV').textConte
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 
 /* ---------- 라우팅 ---------- */
-const views=['tools','food','map','prep','culture'];
-const anchors={airport:'tools',snack:'food',sim:'tools',show:'tools',talk:'tools',fx:'tools',dict:'food',test:'prep',plan:'prep',cquiz:'culture'};
-function route(){const h=location.hash.slice(1)||'tools';const v=views.includes(h)?h:(anchors[h]||'tools');
+const SUBS={home:[],tools:[['sim','앱 연습'],['airport','공항 택시'],['show','보여주기 카드'],['talk','발음 듣기'],['fx','환율']],food:[['restaurants','맛집'],['snack','간식·음료'],['dict','한자 사전']],map:[],prep:[['check','체크리스트'],['test','성향 테스트'],['plan','일정']],culture:[['articles','해설'],['cquiz','퀴즈']]};
+const views=Object.keys(SUBS);
+function route(){const h=location.hash.slice(1)||'home';let v,sub;
+  if(SUBS[h]){v=h;sub=SUBS[h][0]?SUBS[h][0][0]:null}else{v=views.find(k=>SUBS[k].some(x=>x[0]===h))||'home';sub=v==='home'?null:h}
   views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
-  $$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));
-  if(views.includes(h))window.scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}
+  $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const sn=$('#v-'+v+' .subnav');if(sn)sn.innerHTML=SUBS[v].map(([id,l])=>`<a href="#${id}"${id===sub?' aria-current="page"':''}>${l}</a>`).join('');
+  SUBS[v].forEach(([id])=>{const el=document.getElementById(id);if(el)el.hidden=id!==sub});
+  window.scrollTo(0,0);
   if(v==='map')drawMap();if(v==='culture')drawGcj()}
 addEventListener('hashchange',route);
 
@@ -774,7 +792,7 @@ function snR(){$$('[data-sk]').forEach(b=>b.setAttribute('aria-pressed',b.datase
   $('#bldWrap').style.display=sk==='drink'?'':'none'}
 $('#v-food').addEventListener('click',e=>{const a=e.target.closest('[data-sk]');if(a){sk=a.dataset.sk;mood=null;pick=null;snR();return}
   const m=e.target.closest('[data-md]');if(m){mood=mood===m.dataset.md?null:m.dataset.md;pick=null;snR();return}
-  const o=e.target.closest('[data-sorder]');if(o){const n=o.dataset.sorder;if(sk==='drink'){B.d=n;bR();$('#bOut').scrollIntoView({block:'center',behavior:'smooth'})}else openFull({zh:`我要一份${n}`,ko:`${n} 하나 주세요`})}});
+  const o=e.target.closest('[data-sorder]');if(o){const n=o.dataset.sorder;if(sk==='drink'){B.d=n;bR();$('#bOut').scrollIntoView({block:'center'})}else openFull({zh:`我要一份${n}`,ko:`${n} 하나 주세요`})}});
 $('#sRand').addEventListener('click',()=>{const L=SN[sk].filter(x=>!mood||x[5].split(' ').includes(mood));pick=L[Math.floor(Math.random()*L.length)][2];snR();if(sk==='drink'){B.d=pick;bR()}});
 const BS=[['中杯','중'],['大杯','대']],BI=[['正常冰','얼음 보통'],['少冰','얼음 적게'],['去冰','얼음 빼기'],['常温','상온'],['热','뜨겁게']],BG=[['标准糖','기본 당도'],['七分糖','70%'],['五分糖','50%'],['三分糖','30%'],['不另外加糖','설탕 추가 없이']];
 let B={d:SN.drink[1][2],s:1,i:1,g:3};
