@@ -119,10 +119,21 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 <main>
 <section class="view" id="v-home">
 <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="lanterns" id="lanterns" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="lgl" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".45" stop-color="#ff9a5a"/><stop offset="1" stop-color="#e0352b"/></radialGradient>
+  <symbol id="lant" viewBox="0 0 40 52"><ellipse cx="20" cy="30" rx="19" ry="20" fill="#ffb36b" opacity=".25"/><path d="M9 6 Q20 2 31 6 L34 40 Q20 45 6 40Z" fill="url(#lgl)"/><path d="M9 6 Q20 2 31 6" fill="none" stroke="#b8262a" stroke-width="1.6"/><path d="M15 5 L13 41 M25 5 L27 41" stroke="#c9302c" stroke-width=".8" opacity=".45"/><path d="M6 40 Q20 45 34 40" fill="none" stroke="#b8262a" stroke-width="1.6"/><ellipse cx="20" cy="45" rx="3" ry="4" fill="#ffd27a"/></symbol>
+</defs></svg>
 <style>
 #v-home{position:relative;isolation:isolate}
 #v-home .hero .btn:not(.pri){background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .glow{position:absolute;left:0;right:0;top:-64px;height:860px;z-index:-1;overflow:hidden;pointer-events:none;background:light-dark(#fff6f4,#1a1314);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.lanterns{position:absolute;left:0;right:0;top:-64px;height:860px;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 12%,#000 60%,transparent);mask:linear-gradient(transparent,#000 12%,#000 60%,transparent)}
+.lt{position:absolute;bottom:-80px;animation:rise linear infinite;will-change:transform}
+.lt svg{display:block;width:100%;height:auto;animation:sway ease-in-out infinite alternate;transform-origin:50% 0;filter:drop-shadow(0 0 10px rgba(255,150,80,.55))}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-980px)}}
+@keyframes sway{from{transform:translateX(-10px) rotate(-5deg)}to{transform:translateX(10px) rotate(5deg)}}
+body.intro .lt,body.intro .lt svg{animation-play-state:paused}
 .glow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:light-dark(.55,.22)}
 .glow i:nth-child(1){width:520px;height:520px;left:-120px;top:20px;background:#ffd6d0;animation:g1 18s ease-in-out infinite alternate}
 .glow i:nth-child(2){width:460px;height:460px;right:-100px;top:120px;background:#ffe3d6;animation:g2 22s ease-in-out infinite alternate}
@@ -1223,6 +1234,13 @@ $('#shk').innerHTML=SHK.map(([t,a],i)=>`<button class="sc" data-sc="${i}" aria-e
 $('#shk').addEventListener('click',e=>{const c=e.target.closest('.sc');if(!c)return;const on=c.classList.toggle('on');c.setAttribute('aria-expanded',on)});
 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.scene svg').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
+
+/* ---------- 풍등 ---------- */
+{const box=$('#lanterns');if(box){const N=innerWidth<600?7:12;let h='';
+for(let i=0;i<N;i++){const sz=16+Math.random()*26,dur=16+Math.random()*16,del=-Math.random()*dur,x=Math.random()*96,op=.45+sz/42*.5,sw=3+Math.random()*3,bl=sz<22?'filter:blur(1px);':'';
+h+=`<div class="lt" style="left:${x}%;width:${sz}px;opacity:${op.toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s;${bl}"><svg viewBox="0 0 40 52" style="animation-duration:${sw.toFixed(1)}s"><use href="#lant"/></svg></div>`}
+box.innerHTML=h}}
+
 /* ---------- 시작 ---------- */
 snR();bR();simR();cardsR();phR();fxR();filtersR();foodR();dictR();ckR();tR();planR();cqR();route();
 if(tts)speechSynthesis.getVoices();
