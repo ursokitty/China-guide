@@ -190,22 +190,26 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
 .say{width:36px;height:36px;border-radius:50%;border:0;background:var(--redbg);color:var(--red);display:grid;place-items:center}
 .prog{display:flex;gap:4px;margin:18px 0 0}.prog button{flex:1;height:16px;border:0;padding:6px 0;background:none;cursor:pointer}.prog button::before{content:"";display:block;height:4px;border-radius:2px;background:var(--line)}.prog button.on::before{background:var(--red)}
 .simnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-top:16px}.simnav .btn:disabled{opacity:.4;cursor:default}
-.simcol{display:grid;gap:12px}.simcol .simnav{margin:0;width:min(300px,100%);justify-self:center}
-@media(max-width:760px){.simgrid{grid-template-columns:1fr}.simcol .simnav{width:100%}.guide{padding:20px}}
+.simcol{display:grid}
+.guide{cursor:pointer;transition:background .2s;-webkit-tap-highlight-color:transparent}.guide:hover{background:color-mix(in srgb,var(--fill) 85%,var(--ink) 5%)}.guide:active{transform:scale(.995)}
+.ghd{display:flex;justify-content:space-between;align-items:center;gap:8px}.ghd span{display:flex;gap:4px}
+.gl{border:0;background:var(--card);color:var(--sub);font-weight:600;font-size:13px;min-height:32px;padding:0 12px;border-radius:99px}.gl:disabled{opacity:.4;cursor:default}
+.gnext{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:16px;font-weight:700;color:var(--red)}.gnext b{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:18px;transition:transform .2s}.guide:hover .gnext b{transform:translateX(3px)}
+@media(max-width:760px){.simgrid{grid-template-columns:1fr}.guide{padding:20px}}
 </style>
 <div class="wrap sec" id="sim">
-  <header><h2>앱 시뮬레이터</h2><p class="sub">현지 앱의 기본 흐름을 단계별로 재구성한 연습 화면. ‘다음 단계’ 버튼으로 넘기거나, 화면 속 빨간 테두리를 직접 눌러 보기.</p></header>
+  <header><h2>앱 시뮬레이터</h2><p class="sub">현지 앱의 기본 흐름을 단계별로 재구성한 연습 화면. 설명 카드를 누르면 다음 단계로, 화면 속 빨간 테두리를 직접 눌러도 된다.</p></header>
   <div class="row" id="simTabs" style="margin-bottom:18px">
     <button class="chip" data-s="taxi" aria-pressed="true">택시 호출 · 디디</button>
     <button class="chip" data-s="deli" aria-pressed="false">배달 주문 · 메이투안</button>
     <button class="chip" data-s="eat" aria-pressed="false">맛집 찾기 · 다중뎬핑</button>
   </div>
   <div class="simgrid">
-    <div class="simcol"><div class="phone sim"><div class="scr zh"><div class="sbar"><span>9:41</span><span id="simApp"></span></div><div class="sbody" id="simBody"></div></div></div><div class="simnav"><button class="btn" id="simPrev">이전</button><button class="btn pri" id="simNext">다음 단계</button><button class="btn" id="simReset" aria-label="처음부터">처음부터</button></div></div>
+    <div class="simcol"><div class="phone sim"><div class="scr zh"><div class="sbar"><span>9:41</span><span id="simApp"></span></div><div class="sbody" id="simBody"></div></div></div></div>
     <div class="guide" aria-live="polite">
-      <div class="stp" id="gStep"></div><h3 id="gTitle"></h3><p id="gText"></p>
+      <div class="ghd"><div class="stp" id="gStep"></div><span><button class="gl" id="simPrev">이전</button><button class="gl" id="simReset">처음부터</button></span></div><h3 id="gTitle"></h3><p id="gText"></p>
       <div class="words" id="gWords"></div>
-      <div class="prog" id="gProg"></div>
+      <div class="prog" id="gProg"></div><div class="gnext"><span id="simNext">다음 단계</span><b aria-hidden="true">→</b></div>
       
     </div>
   </div>
@@ -630,10 +634,10 @@ function simR(){const S=SIMS[sim],st=S.steps[sst.i];
   $('#gStep').textContent=`${sst.i+1} / ${S.steps.length}`;$('#gTitle').textContent=st.t;$('#gText').textContent=st.p;
   $('#gWords').innerHTML=st.w.map(w=>`<div class="word"><b class="zh" style="font-size:17px">${w.zh}</b><span><b style="font-size:15px;color:var(--ink)">${w.ko}</b><br>${w.py}</span><button class="say" data-say="${w.zh}" aria-label="${w.zh} 듣기">${spk}</button></div>`).join('');
   $('#gProg').innerHTML=S.steps.map((_,i)=>`<button class="${i<=sst.i?'on':''}" data-go="${i}" aria-label="${i+1}단계"></button>`).join('');
-  const last=sst.i===S.steps.length-1;$('#simPrev').disabled=sst.i===0;$('#simNext').textContent=last?'다시 하기':'다음 단계'}
+  const last=sst.i===S.steps.length-1;$('#simPrev').disabled=sst.i===0;$('#simNext').textContent=last?'처음부터 다시':'눌러서 다음 단계'}
 function simGo(i){const n=SIMS[sim].steps.length;i=Math.max(0,Math.min(n-1,i));if(sim==='deli'&&i>=2&&!sst.cart)sst.cart=1;sst.i=i;simR()}
 $('#simPrev').addEventListener('click',()=>simGo(sst.i-1));
-$('#simNext').addEventListener('click',()=>{if(sst.i===SIMS[sim].steps.length-1){sst={i:0};simR()}else simGo(sst.i+1)});
+$('.guide').addEventListener('click',e=>{if(e.target.closest('button'))return;if(sst.i===SIMS[sim].steps.length-1){sst={i:0};simR()}else simGo(sst.i+1)});
 $('#gProg').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)simGo(+b.dataset.go)});
 addEventListener('keydown',e=>{if(!$('#sim')||$('#sim').hidden||!$('#v-tools').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')simGo(sst.i+1);if(e.key==='ArrowLeft')simGo(sst.i-1)});
 $('#simBody').addEventListener('click',e=>{const a=e.target.closest('[data-a]');
