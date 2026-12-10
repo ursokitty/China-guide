@@ -658,7 +658,7 @@ body.intro .scene *{animation-play-state:paused}
 <section class="view" id="v-map">
 <style>
 .mapg{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:20px;align-items:start}
-.mtog{margin-bottom:10px}#gmap{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}.mbox.g #gmap{display:block}.mbox.g svg{display:none}
+.mtog{margin-bottom:10px}.gnote{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--sub);font-size:15px}#gmap{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}.mbox.g #gmap{display:block}.mbox.g svg{display:none}
 #mList{max-height:420px;overflow-y:auto;padding:2px}.mbox{height:560px}@media(max-width:760px){.mbox{height:360px}#mList{max-height:none}}
 .mbox{position:relative;min-height:440px;border-radius:24px;background:var(--fill);overflow:hidden}
 .mbox svg{position:absolute;inset:0;width:100%;height:100%}
@@ -674,13 +674,13 @@ body.intro .scene *{animation-play-state:paused}
 </style>
 <div class="wrap" style="padding-top:36px">
   <h2>맛집 지도</h2>
-  <p class="sub" style="margin-top:6px">핀을 누르고 ‘고덕지도에서 열기’로 앱·웹 지도 연결. 중국에서는 구글 지도보다 고덕지도가 정확하다.</p>
+  <p class="sub" style="margin-top:6px">목록에서 가게를 고르면 지도에 표시. ‘고덕지도에서 열기’로 앱 연결. 중국에서는 구글 지도보다 고덕지도가 정확하다.</p>
   <div class="row" id="mCity" style="margin-top:18px"></div>
   <div class="mapg">
-    <div><div class="row mtog" id="mTog"><button class="chip" data-mv="g" aria-pressed="true">구글 지도</button><button class="chip" data-mv="s" aria-pressed="false">약도 (전체 핀)</button><a class="btn sm" id="gOpen" target="_blank" rel="noopener" href="#" style="margin-left:auto">구글 지도 앱에서 열기</a></div><div class="mbox" id="mBox"><iframe id="gmap" title="구글 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><svg id="mSvg" role="img" aria-label="맛집 위치 약도"></svg></div></div>
+    <div><div class="row mtog" id="mTog"><a class="btn sm" id="gOpen" target="_blank" rel="noopener" href="#" style="margin-left:auto">구글 지도 앱에서 열기</a></div><div class="mbox" id="mBox"><iframe id="gmap" title="구글 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><svg id="mSvg" aria-hidden="true"></svg><p class="gnote" id="gNote" hidden>이 미리보기 화면에서는 외부 지도를 불러올 수 없어요. 깃허브 사이트에서 열면 구글 지도가 보입니다.</p></div></div>
     <div class="mside"><div class="mdet" id="mDet"></div><div id="mList" style="display:grid;gap:8px"></div></div>
   </div>
-  <p class="tiny" style="margin-top:10px">구글 지도는 선택한 가게 이름으로 검색해서 보여 준다. 중국 안 구글 지도는 가게 정보가 적고 위치가 조금 어긋날 수 있어 길찾기는 고덕지도 추천. 약도는 도시 안 맛집들의 대략적인 위치 비교용.</p>
+  <p class="tiny" style="margin-top:10px">구글 지도는 선택한 가게 이름으로 검색해서 보여 준다. 중국 안 구글 지도는 가게 정보가 적고 위치가 조금 어긋날 수 있어 길찾기는 고덕지도 추천.</p>
 </div>
 </section>
 
@@ -1153,12 +1153,12 @@ $('#v-map').addEventListener('click',e=>{const c=e.target.closest('[data-mc]');i
 
 /* ---------- 구글 지도 ---------- */
 const inArtifact=/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)||location.protocol==='file:';
-let mView=LS.get('mview',inArtifact?'s':'g');
+const mView='g';
 function gUrl(r,embed){const q=encodeURIComponent(`${r.zh} ${CZH[r.c]}`);return embed?`https://maps.google.com/maps?q=${q}&ll=${r.lat},${r.lng}&z=16&hl=ko&output=embed`:`https://www.google.com/maps/search/?api=1&query=${q}`}
 function gmapR(){const r=R.find(x=>x.id===mapSel);if(!r)return;$('#mBox').classList.toggle('g',mView==='g');
   $$('#mTog [data-mv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===mView));$('#gOpen').href=gUrl(r);
   if(mView==='g'){const u=gUrl(r,true);if($('#gmap').dataset.u!==u){$('#gmap').src=u;$('#gmap').dataset.u=u}}}
-$('#mTog').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;mView=b.dataset.mv;LS.set('mview',mView);gmapR();if(mView==='s')drawMap()});
+$('#gNote').hidden=!inArtifact;
 
 /* ---------- 체크리스트 ---------- */
 const CK=[['결제',[['알리페이(支付宝) 설치 + 해외 카드 연결','여권 실명 인증까지 마쳐야 결제 한도 제한이 풀린다'],['위챗(微信) 설치 + 위챗페이 카드 연결','일부 가게·미니프로그램은 위챗페이만 받는 경우 존재'],['비상용 현금 소액 환전','500~1000위안 정도. 결제 앱 오류 대비']]],
