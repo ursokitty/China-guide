@@ -673,7 +673,7 @@ body.intro .scene *{animation-play-state:paused}
 </style>
 <div class="wrap" style="padding-top:36px">
   <h2>맛집 지도</h2>
-  <p class="sub" style="margin-top:6px">핀을 누르면 고덕지도(高德地图)로 위치 보기·길찾기 연결. 중국에서는 구글 지도보다 고덕지도가 정확하다.</p>
+  <p class="sub" style="margin-top:6px">핀을 누르고 ‘고덕지도에서 열기’로 앱·웹 지도 연결. 중국에서는 구글 지도보다 고덕지도가 정확하다.</p>
   <div class="row" id="mCity" style="margin-top:18px"></div>
   <div class="mapg">
     <div class="mbox" id="mBox"><svg id="mSvg" role="img" aria-label="맛집 위치 약도"></svg></div>
@@ -811,6 +811,26 @@ body.intro .scene *{animation-play-state:paused}
 </div>
 </section>
 </main>
+
+<!-- 고덕지도 시트 -->
+<style>
+.sheet{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{width:min(520px,100%);background:var(--bg);border-radius:24px 24px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));display:grid;gap:8px;animation:shUp .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes shUp{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font-size:20px}.sheet .zh{font-size:15px;color:var(--sub);margin-bottom:6px}
+.sheet .btn{min-height:52px;font-size:16px;justify-content:flex-start;padding:0 18px}
+.sheet small{font-size:13px;color:var(--sub);padding:4px 2px}
+@media(min-width:700px){.sheet{align-items:center}.sheet>div{border-radius:24px}}
+</style>
+<div class="sheet" id="amapSheet" role="dialog" aria-modal="true" aria-label="고덕지도에서 열기"><div>
+  <h3 id="amT"></h3><p class="zh" id="amZ"></p>
+  <a class="btn pri" id="amApp" href="#">고덕지도 앱으로 열기</a>
+  <a class="btn" id="amWeb" href="#" target="_blank" rel="noopener">웹 지도로 열기</a>
+  <button class="btn" id="amCopy">가게 이름 복사 (앱 검색창에 붙여넣기)</button>
+  <small>앱이 안 열리면 이름을 복사해 고덕지도 검색창에 붙여 넣는 방법이 가장 확실하다.</small>
+  <button class="btn" id="amX" style="justify-content:center">닫기</button>
+</div></div>
 
 <!-- 전체화면 카드 -->
 <div class="full zh" id="full" role="dialog" aria-modal="true" aria-label="보여주기 카드">
@@ -1086,7 +1106,7 @@ function foodR(){$('#cityPick').hidden=!!F.c;$('#cityView').hidden=!F.c;if(!F.c)
    <p class="tiny">${r.note}</p>
    <div class="stars" aria-label="내 별점">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${n<=st?'on':''}" aria-label="${n}점">★</button>`).join('')}</div>
    <textarea class="memo" data-memo placeholder="나만의 메모" aria-label="메모">${esc(memo[r.id]||'')}</textarea>
-   <div class="acts"><a class="btn sm" href="#map" data-go="${r.id}">지도에서 보기</a><a class="btn sm" target="_blank" rel="noopener" href="${amapView(r)}">고덕지도에서 열기</a><button class="btn sm" data-plan="${r.id}">일정에 추가</button></div></article>`}).join(''):`<div class="empty">조건에 맞는 곳이 없음. 필터를 줄이거나 ♥로 저장해 보기.</div>`}
+   <div class="acts"><a class="btn sm" href="#map" data-go="${r.id}">지도에서 보기</a><button class="btn sm" data-amap="${r.id}">고덕지도에서 열기</button><button class="btn sm" data-plan="${r.id}">일정에 추가</button></div></article>`}).join(''):`<div class="empty">조건에 맞는 곳이 없음. 필터를 줄이거나 ♥로 저장해 보기.</div>`}
 document.querySelector('#v-food .filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const k=b.dataset.f,v=b.dataset.v;F[k]=(k==='t'||v==='all')?v:+v;filtersR();foodR()});
 $('#cGrid').addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;F={c:b.dataset.city,t:'all',p:'all',s:'all'};filtersR();foodR();scrollTo(0,0)});
 $('#cBack').addEventListener('click',()=>{F.c=null;foodR();scrollTo(0,0)});
@@ -1125,7 +1145,7 @@ function drawMap(){const s=$('#mSvg'),Wd=s.clientWidth,H=s.clientHeight;if(!Wd)r
    <g transform="translate(16,${H-16})"><line x1="0" y1="0" x2="${m1km}" y2="0" stroke="${ink}" stroke-width="2"/><text y="-6" font-size="12" fill="${ink}">1km</text></g>`;
   $('#mList').innerHTML=L.map((r,i)=>`<button class="mi ${r.id===mapSel?'on':''}" data-pin="${r.id}"><i>${i+1}</i><span><b>${r.ko}</b><span><span class="zh">${r.zh}</span> · ¥${r.p}</span></span></button>`).join('');
   const r=L.find(x=>x.id===mapSel);
-  $('#mDet').innerHTML=`<small style="opacity:.7">${r.area}</small><h3 style="margin-top:4px;font-size:24px">${r.ko}</h3><p class="zh" style="opacity:.75;font-size:14px;margin-top:2px">${r.zh}</p><p style="opacity:.85;font-size:14px;margin-top:8px">${r.m.map(m=>m[1]).join(' · ')}</p><div class="row"><a class="btn sm pri" target="_blank" rel="noopener" href="${amapView(r)}">고덕지도에서 열기</a><button class="btn sm" data-card="${r.zh}|${r.ko}">기사에게 보여주기</button></div>`}
+  $('#mDet').innerHTML=`<small style="opacity:.7">${r.area}</small><h3 style="margin-top:4px;font-size:24px">${r.ko}</h3><p class="zh" style="opacity:.75;font-size:14px;margin-top:2px">${r.zh}</p><p style="opacity:.85;font-size:14px;margin-top:8px">${r.m.map(m=>m[1]).join(' · ')}</p><div class="row"><button class="btn sm pri" data-amap="${r.id}">고덕지도에서 열기</button><button class="btn sm" data-card="${r.zh}|${r.ko}">기사에게 보여주기</button></div>`}
 $('#v-map').addEventListener('click',e=>{const c=e.target.closest('[data-mc]');if(c){mapCity=c.dataset.mc;mapSel=null;drawMap();return}
   const p=e.target.closest('[data-pin]');if(p){mapSel=p.dataset.pin;drawMap()}});
 
@@ -1308,6 +1328,26 @@ function homeW(){const el=$('#qw');if(!el)return;
   <a class="qi" href="#check"><small>출국 준비</small><b>${pct}% 완료</b><div class="bar"><i style="width:${pct}%"></i></div></a>
   <a class="qi" href="${nf?'#restaurants':'#show'}"><small>${nf?'저장한 맛집':'내 보여주기 카드'}</small><b>${nf?nf+'곳':nc+'장'}</b><span>${nf?'♥ 표시한 곳 모아 보기':'호텔 주소 등 저장'}</span></a>`}
 $('#qw').addEventListener('click',e=>{const a=e.target.closest('a[href="#restaurants"]');if(a&&fav.length){F={c:'fav',t:'all',p:'all',s:'all'};filtersR();foodR()}});
+
+
+/* ---------- 고덕지도 연결 ---------- */
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/i.test(UA);
+function amapApp(r){const kw=encodeURIComponent((r.q||r.zh)+' '+CZH[r.c]);
+  if(isIOS)return `iosamap://poi?sourceApplication=tapchina&name=${kw}&dev=0`;
+  if(isAnd)return `androidamap://poi?sourceApplication=tapchina&keywords=${kw}&dev=0`;
+  return amapView(r)}
+let amCur=null;
+function openAmap(id){const r=R.find(x=>x.id===id);if(!r)return;amCur=r;
+  $('#amT').textContent=r.ko;$('#amZ').textContent=r.zh+' · '+CZH[r.c];
+  $('#amApp').href=amapApp(r);$('#amWeb').href=amapView(r);$('#amCopy').textContent='가게 이름 복사 (앱 검색창에 붙여넣기)';
+  $('#amApp').style.display=(isIOS||isAnd)?'':'none';$('#amapSheet').classList.add('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-amap]');if(b){e.preventDefault();openAmap(b.dataset.amap)}});
+$('#amX').addEventListener('click',()=>$('#amapSheet').classList.remove('on'));
+$('#amapSheet').addEventListener('click',e=>{if(e.target.id==='amapSheet')$('#amapSheet').classList.remove('on')});
+$('#amApp').addEventListener('click',()=>{const t=setTimeout(()=>{$('#amCopy').textContent='앱이 안 열렸다면 → 이름 복사 후 검색'},1600);addEventListener('blur',()=>clearTimeout(t),{once:true})});
+$('#amCopy').addEventListener('click',async()=>{if(!amCur)return;const t=amCur.zh;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(_){}}
+  $('#amCopy').textContent=ok?`복사됨: ${t}`:`복사 안 됨 · 직접 입력: ${t}`});
 
 /* ---------- 시작 ---------- */
 snR();bR();simR();cardsR();phR();fxR();filtersR();foodR();dictR();ckR();tR();planR();cqR();route();
