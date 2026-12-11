@@ -630,6 +630,8 @@ body.intro .scene *{animation-play-state:paused}
   .si .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
   .si .ft span{font-weight:700;white-space:nowrap}
   .si.pick{outline:2px solid var(--red)}
+  .offg{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:90px}.offg h3{font-size:20px}.offg .sub{margin-top:4px}
+  .offbar{text-decoration:none;white-space:nowrap}.offbar u{text-underline-offset:3px;margin-left:4px}
   .ctip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
   .ctip>div{background:var(--soft,#f2f4f6);border-radius:18px;padding:16px 18px}.ctip b{font-size:14px;color:var(--red)}.ctip p{font-size:14px;margin-top:6px;line-height:1.55}
   .ctips{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--sub)}.ctips li+li{margin-top:2px}
@@ -762,6 +764,16 @@ body.intro .scene *{animation-play-state:paused}
       <aside class="pbox"><small style="opacity:.7">준비 진행률</small><b id="ckP">0%</b><div class="bar"><i id="ckBar" style="width:0"></i></div><p id="ckM" style="opacity:.8;font-size:14px"></p></aside>
     </div>
     <p class="tiny" style="margin-top:10px">2026년 12월 기준. 입국 조건(무비자 기간 등)은 정책 변동이 잦으니 출국 전 외교부 해외안전여행·주한중국대사관 공지로 재확인.</p>
+    <div class="offg" id="offGuide">
+      <h3>인터넷 없이 쓰기</h3>
+      <p class="sub">공항 도착 직후나 지하철처럼 데이터가 안 터지는 곳에서도 이 사이트는 열린다. 출국 전에 한 번만 준비해 두기.</p>
+      <div class="ctip">
+        <div><b>출국 전 준비</b><p>와이파이 될 때 이 사이트를 한 번 열고 홈 화면에 추가. 아이폰은 사파리 공유 버튼 → 홈 화면에 추가, 안드로이드는 크롬 메뉴(⋮) → 홈 화면에 추가.</p></div>
+        <div><b>오프라인에서 되는 것</b><p>보여주기 카드·호텔·알레르기 카드, 발음 문장 목록, 맛집·체인점·한자 사전, 체크리스트·일정, 내가 저장한 찜·별점·메모까지 전부.</p></div>
+        <div><b>인터넷이 필요한 것</b><p>실시간 환율(대신 직접 입력한 환율이나 1위안 = 200원으로 계산), 지도 검색·길 찾기, 일부 휴대폰의 발음 듣기.</p></div>
+      </div>
+      <p class="tiny" style="margin-top:10px">인터넷이 끊기면 화면 아래에 알림이 뜨고, 저장된 화면으로 계속 볼 수 있다.</p>
+    </div>
   </div>
 
 
@@ -855,7 +867,7 @@ body.intro .scene *{animation-play-state:paused}
 </section>
 </main>
 
-<div class="offbar" id="offBar" hidden>인터넷 연결 없음 · 저장된 화면으로 보는 중 (보여주기 카드·문장·환율 팁 사용 가능)</div>
+<a class="offbar" id="offBar" href="#check" hidden>오프라인 · 저장된 화면으로 보는 중 <u>안내</u></a>
 <style>.offbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:10px 16px;border-radius:99px;max-width:calc(100% - 32px);text-align:center}</style>
 <!-- 고덕지도 시트 -->
 <style>
@@ -1321,6 +1333,7 @@ $('#gNote').hidden=!inArtifact;
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!inArtifact){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 function offR(){const el=$('#offBar');if(!el)return;el.hidden=navigator.onLine;}
 addEventListener('online',offR);addEventListener('offline',offR);
+$('#offBar').addEventListener('click',e=>{e.preventDefault();location.hash='check';setTimeout(()=>$('#offGuide').scrollIntoView({behavior:'smooth',block:'start'}),120)});
 
 /* ---------- 체크리스트 ---------- */
 const CK=[['결제',[['알리페이(支付宝) 설치 + 해외 카드 연결','여권 실명 인증까지 마쳐야 결제 한도 제한이 풀린다'],['위챗(微信) 설치 + 위챗페이 카드 연결','일부 가게·미니프로그램은 위챗페이만 받는 경우 존재'],['비상용 현금 소액 환전','500~1000위안 정도. 결제 앱 오류 대비']]],
