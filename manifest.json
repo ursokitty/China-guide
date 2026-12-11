@@ -1,0 +1,14 @@
+{
+  "name": "탭 차이나 - 처음 가는 중국 여행 도우미",
+  "short_name": "탭 차이나",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "ko",
+  "icons": [
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

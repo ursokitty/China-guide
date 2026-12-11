@@ -8,6 +8,10 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="탭 차이나">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
 /* VOICE  담백하고 단정한 실전 도구. 설명보다 버튼이 먼저.
@@ -438,6 +442,9 @@ body.intro .scene *{animation-play-state:paused}
 .scard{position:relative;text-align:left;background:var(--fill);border:0;border-radius:18px;padding:16px 16px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .scard b{font-size:18px;line-height:1.35}.scard span{font-size:15px;color:var(--sub)}
 .scard .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--sub);font-size:18px}
+.card2 .btn:not(.pri){background:var(--card)}
+.tpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}.tplf{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.algp{margin:12px 0;padding:14px;border-radius:14px;background:var(--card);font-size:17px;line-height:1.5;min-height:52px}
+@media(max-width:760px){.tpl{grid-template-columns:1fr}}
 .addf{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:14px}
 @media(max-width:600px){.addf{grid-template-columns:1fr}}
 .full{position:fixed;inset:0;z-index:100;background:#fff;color:#111;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
@@ -451,6 +458,18 @@ body.intro .scene *{animation-play-state:paused}
 <div class="wrap sec" id="show">
   <header><h2>보여주기 카드</h2><p class="sub">탭하면 전체 화면에 큰 한자로. 기사, 직원, 상인에게 그대로 내밀면 끝.</p></header>
   <div class="cards" id="cardList"></div>
+  <div class="tpl">
+    <div class="card2">
+      <h3>호텔 주소 카드</h3><p class="sub" style="font-size:15px;margin-top:4px">예약 확인 메일의 중국어 호텔 이름이나 주소를 붙여 넣으면 기사님께 보여 줄 문장이 완성된다.</p>
+      <form id="hotelF" class="tplf"><input class="inp zh" id="hotelN" placeholder="예: 北京王府井希尔顿酒店" aria-label="호텔 이름 또는 주소" required><button class="btn pri">카드 만들기</button></form>
+    </div>
+    <div class="card2">
+      <h3>알레르기·식단 카드</h3><p class="sub" style="font-size:15px;margin-top:4px">해당하는 것을 모두 고르면 식당 직원에게 보여 줄 문장이 만들어진다.</p>
+      <div class="row" id="algC" style="margin-top:12px"></div>
+      <p class="zh algp" id="algP"></p>
+      <div class="row"><button class="btn pri" id="algOpen">크게 보기</button><button class="btn" id="algSave">카드로 저장</button></div>
+    </div>
+  </div>
   <form class="addf" id="cardForm">
     <input class="inp zh" id="cfZh" placeholder="중국어 문장 또는 주소" required aria-label="중국어 문장">
     <input class="inp" id="cfKo" placeholder="한국어 메모 (예: 호텔 주소)" aria-label="한국어 메모">
@@ -541,6 +560,9 @@ body.intro .scene *{animation-play-state:paused}
 .filters{display:grid;gap:10px;margin:20px 0}
 .fl{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:2px}.fl::-webkit-scrollbar{display:none}.fl .chip{flex:none}
 .fl small{flex:none;align-self:center;width:40px;font-size:13px;color:var(--sub);font-weight:600}
+.cguide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.cguide>div{background:var(--fill);border-radius:18px;padding:16px}.cguide small{display:block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px}.cguide p{font-size:15px;line-height:1.55}.cguide ul{margin:0;padding-left:18px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.cguide{grid-template-columns:1fr}}
+.srch{margin-top:18px;display:grid;gap:10px}#rq{font-size:16px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:20px}
 .cc{display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-align:left;border:0;border-radius:20px;background:var(--fill);padding:18px;min-height:104px;align-content:start;transition:transform .15s,background .2s}
 .cc:hover{background:color-mix(in srgb,var(--fill) 80%,var(--ink) 6%)}.cc:active{transform:scale(.98)}
@@ -575,10 +597,13 @@ body.intro .scene *{animation-play-state:paused}
     <div id="cityPick" class="ftop">
       <h2>도시별 맛집</h2>
       <p class="sub" style="margin-top:6px">여행할 도시를 고르면 그 도시 맛집만 보여 준다. 오래 영업해 온 현지 명소 위주.</p>
+      <div class="srch"><input class="inp" id="rq" type="search" placeholder="메뉴·가게·지역으로 검색 (예: 훠궈, 샤오룽바오, 안 매운)" aria-label="맛집 검색" autocomplete="off"><div class="fl" id="rqChips"></div></div>
+      <div id="srBox" hidden><p class="sub" id="srInfo" style="margin:14px 0 10px"></p><div class="rlist" id="srList"></div></div>
       <div class="cgrid" id="cGrid"></div>
     </div>
     <div id="cityView" class="ftop" hidden>
       <div class="chead"><button class="back" id="cBack" aria-label="도시 다시 고르기">‹</button><div><h2 id="cTitle"></h2><p class="sub" id="cSub"></p></div></div>
+      <div class="cguide" id="cGuide"></div>
       <div class="filters">
         <div class="fl" id="fType"><small>종류</small></div>
         <div class="fl" id="fPrice"><small>가격</small></div>
@@ -813,6 +838,8 @@ body.intro .scene *{animation-play-state:paused}
 </section>
 </main>
 
+<div class="offbar" id="offBar" hidden>인터넷 연결 없음 · 저장된 화면으로 보는 중 (보여주기 카드·문장·환율 팁 사용 가능)</div>
+<style>.offbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:10px 16px;border-radius:99px;max-width:calc(100% - 32px);text-align:center}</style>
 <!-- 고덕지도 시트 -->
 <style>
 .sheet{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
@@ -958,6 +985,25 @@ $('#fullRot').addEventListener('click',()=>$('#full').classList.toggle('rot'));
 $('#fullSave').addEventListener('click',()=>{if(!cur)return;myCards.push({zh:cur.zh,ko:cur.ko});LS.set('cards',myCards);cardsR();$('#fullSave').style.display='none'});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeFull()});
 
+
+/* 카드 템플릿 */
+$('#hotelF').addEventListener('submit',e=>{e.preventDefault();const h=$('#hotelN').value.trim();if(!h)return;const c={zh:`师傅您好，请带我去：${h}`,ko:`호텔: ${h}`};if(!myCards.some(x=>x.zh===c.zh)){myCards.unshift(c);LS.set('cards',myCards);cardsR()}openFull(c)});
+const ALG=[['peanut','땅콩','花生'],['nut','견과류','坚果'],['shrimp','새우·게','虾和蟹'],['seafood','해산물 전체','海鲜'],['egg','계란','鸡蛋'],['milk','우유','牛奶'],['pork','돼지고기','猪肉'],['beef','소고기','牛肉'],['coriander','고수','香菜'],['spicy','매운 것','辣'],['msg','조미료(MSG)','味精'],['veg','채식(고기·생선 X)','荤菜']];
+let algS=LS.get('alg',[]);
+function algR(){$('#algC').innerHTML=ALG.map(([k,ko])=>`<button class="chip" data-al="${k}" aria-pressed="${algS.includes(k)}">${ko}</button>`).join('');
+  const sel=ALG.filter(a=>algS.includes(a[0]));
+  const allergy=sel.filter(a=>['peanut','nut','shrimp','seafood','egg','milk'].includes(a[0])),no=sel.filter(a=>!['peanut','nut','shrimp','seafood','egg','milk','veg'].includes(a[0])),veg=algS.includes('veg');
+  let zh='',ko=[];
+  if(allergy.length){zh+=`我对${allergy.map(a=>a[2]).join('、')}过敏，请不要放。`;ko.push(`${allergy.map(a=>a[1]).join('·')} 알레르기가 있어요, 넣지 말아 주세요.`)}
+  if(no.length){zh+=`请不要放${no.map(a=>a[2]).join('、')}。`;ko.push(`${no.map(a=>a[1]).join('·')} 빼 주세요.`)}
+  if(veg){zh+='我吃素，不吃肉和鱼。';ko.push('채식이라 고기와 생선을 안 먹어요.')}
+  if(zh)zh+='谢谢！';
+  $('#algP').textContent=zh||'항목을 고르면 문장이 여기에 만들어진다.';$('#algP').dataset.zh=zh;$('#algP').dataset.ko=ko.join(' ')}
+$('#algC').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;const k=b.dataset.al;algS=algS.includes(k)?algS.filter(x=>x!==k):[...algS,k];LS.set('alg',algS);algR()});
+$('#algOpen').addEventListener('click',()=>{const z=$('#algP').dataset.zh;if(z)openFull({zh:z,ko:$('#algP').dataset.ko})});
+$('#algSave').addEventListener('click',()=>{const z=$('#algP').dataset.zh;if(!z)return;if(!myCards.some(x=>x.zh===z)){myCards.unshift({zh:z,ko:$('#algP').dataset.ko});LS.set('cards',myCards);cardsR()}$('#algSave').textContent='저장됨'});
+algR();
+
 /* ---------- 발음 ---------- */
 const PH={
 '택시':[['请带我去这个地址','qǐng dài wǒ qù zhège dìzhǐ','이 주소로 가 주세요'],['请打表','qǐng dǎ biǎo','미터기 켜 주세요'],['就在这儿停','jiù zài zhèr tíng','여기서 세워 주세요'],['我在门口','wǒ zài ménkǒu','입구에 있어요'],['大概多长时间？','dàgài duō cháng shíjiān?','얼마나 걸려요?'],['请开一下后备箱','qǐng kāi yíxià hòubèixiāng','트렁크 열어 주세요'],['手机尾号是五六七八','shǒujī wěihào shì wǔ liù qī bā','휴대폰 뒷번호는 5678이에요'],['网约车上车点在哪儿？','wǎngyuēchē shàngchē diǎn zài nǎr?','차량 호출 승차장 어디예요?'],['师傅，谢谢','shīfu, xièxie','기사님, 감사합니다']],
@@ -1098,26 +1144,57 @@ function filtersR(){chipRow('#fType','t',[['all','전체'],...TYPES.filter(t=>R.
 const spiceLv=s=>s===0?0:s<=1?1:2;
 function pickR(){$('#cGrid').innerHTML=Object.keys(CITY).map(k=>{const n=R.filter(r=>r.c===k).length;return `<button class="cc" data-city="${k}"><span><b>${CITY[k]}</b><i class="zh">${CZH[k]}</i></span><span class="ct">${CTAG[k]}</span><span class="cn">${n}곳</span></button>`}).join('')+(fav.length?`<button class="cc fav" data-city="fav"><span><b>저장한 곳</b></span><span class="ct">♥ 표시한 맛집 모아 보기</span><span class="cn">${fav.length}곳</span></button>`:'')}
 function foodR(){$('#cityPick').hidden=!!F.c;$('#cityView').hidden=!F.c;if(!F.c){pickR();return}
-  $('#cTitle').textContent=F.c==='fav'?'저장한 곳':CITY[F.c]+' 맛집';$('#cSub').textContent=F.c==='fav'?'♥ 표시한 맛집':CTAG[F.c];
+  guideR();$('#cTitle').textContent=F.c==='fav'?'저장한 곳':CITY[F.c]+' 맛집';$('#cSub').textContent=F.c==='fav'?'♥ 표시한 맛집':CTAG[F.c];if($('#cTitle').textContent.endsWith(' 맛집'))$('#cTitle').textContent=CITY[F.c];
   const L=R.filter(r=>(F.c==='fav'?fav.includes(r.id):r.c===F.c)&&(F.t==='all'||r.type===F.t)&&(F.p==='all'||(r.p>=PR[F.p][1]&&r.p<PR[F.p][2]))&&(F.s==='all'||spiceLv(r.s)===+F.s));
-  $('#rList').innerHTML=L.length?L.map(r=>{const st=rate5[r.id]||0;return `<article class="rc" data-id="${r.id}">
+  $('#rList').innerHTML=L.length?L.map(rcHTML).join(''):`<div class="empty">조건에 맞는 곳이 없음. 필터를 줄이거나 ♥로 저장해 보기.</div>`}
+function rcHTML(r){const st=rate5[r.id]||0;return `<article class="rc" data-id="${r.id}">
    <div class="hd"><div><h3>${r.ko}</h3><p class="ko zh">${r.zh}</p></div><button class="heart" data-fav aria-pressed="${fav.includes(r.id)}" aria-label="가고 싶은 곳 저장"><svg width="20" height="20" viewBox="0 0 24 24" fill="${fav.includes(r.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.4C1.2 8.3 3.4 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.4 0 5.6 3.3 4.3 6.6C19.5 16.4 12 21 12 21z"/></svg></button></div>
    <div class="meta"><span>${CITY[r.c]}</span><span>${r.area}</span><span>1인 약 ¥${r.p}</span><span>${r.type}</span><span class="${r.s?'hot':''}">${r.s?'辣'.repeat(Math.min(r.s,3))+' '+SP[spiceLv(r.s)]:'안 매움'}</span></div>
    <div class="menus">${r.m.map(([z,k])=>`<button class="mn" data-order="${z}" data-ko="${k}"><b>${k}</b><span class="zh">${z}</span></button>`).join('')}</div>
    <p class="tiny">${r.note}</p>
    <div class="stars" aria-label="내 별점">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${n<=st?'on':''}" aria-label="${n}점">★</button>`).join('')}</div>
    <textarea class="memo" data-memo placeholder="나만의 메모" aria-label="메모">${esc(memo[r.id]||'')}</textarea>
-   <div class="acts"><a class="btn sm" href="#map" data-go="${r.id}">지도에서 보기</a><button class="btn sm" data-amap="${r.id}">고덕지도에서 열기</button><button class="btn sm" data-plan="${r.id}">일정에 추가</button></div></article>`}).join(''):`<div class="empty">조건에 맞는 곳이 없음. 필터를 줄이거나 ♥로 저장해 보기.</div>`}
+   <div class="acts"><a class="btn sm" href="#map" data-go="${r.id}">지도에서 보기</a><button class="btn sm" data-amap="${r.id}">고덕지도에서 열기</button><button class="btn sm" data-plan="${r.id}">일정에 추가</button></div></article>`}
 document.querySelector('#v-food .filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const k=b.dataset.f,v=b.dataset.v;F[k]=(k==='t'||v==='all')?v:+v;filtersR();foodR()});
 $('#cGrid').addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;F={c:b.dataset.city,t:'all',p:'all',s:'all'};filtersR();foodR();scrollTo(0,0)});
 $('#cBack').addEventListener('click',()=>{F.c=null;foodR();scrollTo(0,0)});
-$('#rList').addEventListener('click',e=>{const card=e.target.closest('[data-id]');if(!card)return;const id=card.dataset.id,r=R.find(x=>x.id===id);
-  if(e.target.closest('[data-fav]')){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];LS.set('fav',fav);foodR();return}
-  const s=e.target.closest('[data-star]');if(s){rate5[id]=+s.dataset.star===rate5[id]?0:+s.dataset.star;LS.set('rate',rate5);foodR();return}
+$('#restaurants').addEventListener('click',e=>{const card=e.target.closest('[data-id]');if(!card)return;const id=card.dataset.id,r=R.find(x=>x.id===id);
+  if(e.target.closest('[data-fav]')){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];LS.set('fav',fav);foodR();srR();return}
+  const s=e.target.closest('[data-star]');if(s){rate5[id]=+s.dataset.star===rate5[id]?0:+s.dataset.star;LS.set('rate',rate5);foodR();srR();return}
   const o=e.target.closest('[data-order]');if(o){openFull({zh:`请给我来一份${o.dataset.order}`,ko:`${o.dataset.ko} 하나 주세요`});return}
   const g=e.target.closest('[data-go]');if(g){mapCity=r.c;mapSel=id}
   const p=e.target.closest('[data-plan]');if(p){addToPlan(r);p.textContent='추가됨';}});
-$('#rList').addEventListener('input',e=>{if(!e.target.matches('[data-memo]'))return;memo[e.target.closest('[data-id]').dataset.id]=e.target.value;LS.set('memo',memo)});
+$('#restaurants').addEventListener('input',e=>{if(!e.target.matches('[data-memo]'))return;memo[e.target.closest('[data-id]').dataset.id]=e.target.value;LS.set('memo',memo)});
+
+/* 맛집 통합 검색 */
+const RQS=['안 매운','훠궈','샤오룽바오','오리구이','해산물','국수','아침','야시장','노포'];
+const SYN={'안 매운':r=>!r.s,'매운':r=>r.s>=2,'노포':r=>/18\d\d|19[0-4]\d|노포|오래/.test(r.note),'아침':r=>/아침/.test(r.note),'해산물':r=>/해산물|해물|성게|개불|가리비|새우|海/.test(r.ko+r.note+r.m.flat().join('')),'국수':r=>/면|국수|粉|面/.test(r.ko+r.m.flat().join('')),'오리구이':r=>r.type==='오리구이'||/烤鸭/.test(r.zh)};
+function srR(){const q=($('#rq').value||'').trim().toLowerCase();const box=$('#srBox');
+  $('#rqChips').innerHTML=RQS.map(t=>`<button class="chip" data-rq="${t}" aria-pressed="${q===t.toLowerCase()}">${t}</button>`).join('');
+  if(!q){box.hidden=true;$('#cGrid').hidden=false;return}
+  const words=q.split(/\s+/);
+  const L=R.filter(r=>{if(SYN[q])return SYN[q](r);const hay=(r.ko+' '+r.zh+' '+r.area+' '+r.type+' '+r.note+' '+CITY[r.c]+' '+CZH[r.c]+' '+r.m.flat().join(' ')).toLowerCase();return words.every(w=>hay.includes(w))});
+  box.hidden=false;$('#cGrid').hidden=true;$('#srInfo').textContent=L.length?`‘${q}’ 검색 결과 ${L.length}곳 · 12개 도시 전체`:`‘${q}’ 검색 결과 없음`;
+  $('#srList').innerHTML=L.map(rcHTML).join('')}
+$('#rq').addEventListener('input',srR);
+$('#rqChips').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;$('#rq').value=$('#rq').value===b.dataset.rq?'':b.dataset.rq;srR()});
+
+/* 도시 가이드 */
+const CG={
+bj:['서우두공항은 공항철도로 둥즈먼까지 약 20~30분, 다싱공항은 다싱공항선으로 시내 남쪽까지 약 20분.',['자금성(고궁) · 여권 실명 예약 필수','만리장성 (바다링·무톈위)','이화원'],'4~5월, 9~10월. 여름은 덥고 겨울은 춥고 건조.'],
+sh:['푸둥공항은 지하철 2호선이나 자기부상열차(磁浮)로 룽양로역 연결. 훙차오공항은 지하철 2·10호선.',['와이탄 야경','예원과 성황묘','톈쯔팡·우캉로 산책'],'3~5월, 9~11월. 6월 장마, 한여름 무더위.'],
+cd:['톈푸공항은 지하철 18호선, 솽류공항은 지하철 10호선으로 시내 연결.',['자이언트 판다 번식 연구기지 (오전 추천)','콴자이샹쯔 골목','진리 옛거리'],'3~6월, 9~11월. 흐린 날이 많고 여름은 습하다.'],
+cq:['장베이공항에서 지하철 3호선·10호선으로 시내 연결.',['훙야둥 야경','해방비 일대','리쯔바역 (건물을 통과하는 경전철)'],'3~5월, 10~11월. 여름은 매우 덥다.'],
+xa:['셴양공항에서 지하철 14호선으로 시내 북쪽 연결 후 환승.',['병마용','시안 성벽 (자전거 일주)','회민가 먹자골목'],'3~5월, 9~10월.'],
+gz:['바이윈공항에서 지하철 3호선으로 시내 연결.',['광저우타워','사몐섬','상하주 보행가'],'10~12월. 여름은 덥고 비가 잦다.'],
+hz:['샤오산공항에서 지하철로 시내 연결 (공항 노선 여러 개).',['서호 (자전거·유람선)','링인사','허팡제 옛거리'],'3~5월, 9~11월. 봄 서호가 가장 예쁘다.'],
+tj:['빈하이공항에서 지하철 2호선으로 시내 연결. 베이징에서 고속철로 약 30분.',['고문화거리','우다다오(五大道) 서양 건축 거리','톈진의 눈 대관람차'],'4~5월, 9~10월.'],
+qd:['자오둥공항에서 지하철 8호선으로 시내 연결.',['잔교','팔대관(八大关)','칭다오 맥주 박물관'],'5~10월. 8월 국제 맥주 축제.'],
+dl:['저우수이쯔공항에서 지하철 2호선으로 시내 연결.',['싱하이 광장','라오후탄 해양공원','빈하이로 해안 드라이브'],'5~9월. 겨울은 바닷바람이 차다.'],
+wh:['다수이보공항에서 택시·공항버스 이용. 인천에서 배(카페리)로 가는 사람도 많다.',['류궁다오(유공도)','화샤청','국제해수욕장'],'5~10월. 한국과 가까워 주말여행으로 인기.'],
+sy:['펑황공항에서 택시로 시내·싼야만까지 약 20~30분.',['야룽만 해변','톈야하이자오(천애해각)','난산사'],'10~4월. 한국 겨울이 싼야 성수기, 여름은 태풍 주의.']};
+function guideR(){const g=CG[F.c],el=$('#cGuide');if(!g){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=`<div><small>공항에서 시내</small><p>${g[0]}</p></div><div><small>꼭 가 볼 곳</small><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div><div><small>여행하기 좋은 때</small><p>${g[2]}</p></div>`}
 
 /* 사전 */
 const DICT=[['辣','là','맵다'],['微辣','wēi là','약간 매움'],['不辣','bú là','안 매움'],['麻','má','얼얼함 (화자오)'],['酸','suān','시다'],['甜','tián','달다'],['咸','xián','짜다'],['牛肉','niúròu','소고기'],['猪肉','zhūròu','돼지고기'],['羊肉','yángròu','양고기'],['鸡','jī','닭'],['鸭','yā','오리'],['鱼','yú','생선'],['虾','xiā','새우'],['蟹','xiè','게'],['豆腐','dòufu','두부'],['蛋','dàn','달걀'],['面','miàn','면'],['米饭','mǐfàn','쌀밥'],['饺子','jiǎozi','물만두'],['包子','bāozi','찐빵 만두'],['馄饨/抄手','húntun / chāoshǒu','완탕'],['汤','tāng','국, 탕'],['粥','zhōu','죽'],['炒','chǎo','볶다'],['烤','kǎo','굽다'],['煮','zhǔ','삶다, 끓이다'],['蒸','zhēng','찌다'],['炸','zhá','튀기다'],['红烧','hóngshāo','간장 조림'],['凉拌','liángbàn','차가운 무침'],['干锅','gānguō','국물 없는 냄비 볶음'],['香菜','xiāngcài','고수'],['葱','cōng','파'],['蒜','suàn','마늘'],['套餐','tàocān','세트 메뉴'],['小份/大份','xiǎo fèn / dà fèn','작은/큰 사이즈'],['招牌','zhāopai','간판 메뉴'],['冰','bīng','얼음, 차가운'],['热','rè','뜨거운']];
@@ -1160,9 +1237,15 @@ function gmapR(){const r=R.find(x=>x.id===mapSel);if(!r)return;$('#mBox').classL
   if(mView==='g'){const u=gUrl(r,true);if($('#gmap').dataset.u!==u){$('#gmap').src=u;$('#gmap').dataset.u=u}}}
 $('#gNote').hidden=!inArtifact;
 
+
+/* 오프라인 */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!inArtifact){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function offR(){const el=$('#offBar');if(!el)return;el.hidden=navigator.onLine;}
+addEventListener('online',offR);addEventListener('offline',offR);
+
 /* ---------- 체크리스트 ---------- */
 const CK=[['결제',[['알리페이(支付宝) 설치 + 해외 카드 연결','여권 실명 인증까지 마쳐야 결제 한도 제한이 풀린다'],['위챗(微信) 설치 + 위챗페이 카드 연결','일부 가게·미니프로그램은 위챗페이만 받는 경우 존재'],['비상용 현금 소액 환전','500~1000위안 정도. 결제 앱 오류 대비']]],
-['인터넷',[['로밍 또는 해외 eSIM 준비','한국 로밍·해외 eSIM은 카카오톡·구글이 그대로 열리는 경우가 많다'],['VPN 필요 여부 판단','중국 현지 유심·호텔 와이파이에서는 구글·인스타그램·카카오 일부 기능 차단'],['파파고 중국어 오프라인 번역 다운로드','데이터가 끊겨도 번역 가능']]],
+['인터넷',[['로밍 또는 해외 eSIM 준비','한국 로밍·해외 eSIM은 카카오톡·구글이 그대로 열리는 경우가 많다'],['VPN 필요 여부 판단','중국 현지 유심·호텔 와이파이에서는 구글·인스타그램·카카오 일부 기능 차단'],['파파고 중국어 오프라인 번역 다운로드','데이터가 끊겨도 번역 가능'],['이 사이트를 홈 화면에 추가','사파리 공유 버튼 → 홈 화면에 추가. 한 번 열어 두면 인터넷이 끊겨도 카드·문장이 열린다']]],
 ['앱',[['고덕지도(高德地图) 설치','길찾기·대중교통 안내. 구글 지도는 위치가 어긋난다'],['디디(滴滴) 또는 알리페이 안 디디 미니프로그램','해외 번호로 가입이 막히면 알리페이 안에서 호출'],['메이투안·다중뎬핑','맛집 검색과 배달. 알리페이로 결제 가능'],['12306 또는 트립닷컴','고속철도 예매. 여권 실명 필수']]],
 ['서류·짐',[['여권 유효기간 6개월 이상','입국 조건·무비자 기간 재확인'],['호텔 중국어 주소 캡처 + 보여주기 카드 저장','택시·배달에 그대로 사용'],['3C 인증 보조배터리','중국 국내선은 3C 인증 표시 없는 보조배터리 반입 불가'],['여행자 보험 가입','현지 병원은 선결제가 기본']]]];
 let ckd=LS.get('ck',{});
@@ -1361,7 +1444,7 @@ $('#amCopy').addEventListener('click',async()=>{if(!amCur)return;const t=amCur.z
   $('#amCopy').textContent=ok?`복사됨: ${t}`:`복사 안 됨 · 직접 입력: ${t}`});
 
 /* ---------- 시작 ---------- */
-snR();bR();simR();cardsR();phR();fxR();filtersR();foodR();dictR();ckR();tR();planR();cqR();route();
+offR();srR();snR();bR();simR();cardsR();phR();fxR();filtersR();foodR();dictR();ckR();tR();planR();cqR();route();
 if(tts)speechSynthesis.getVoices();
 }
 </script>
