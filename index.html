@@ -628,6 +628,10 @@ body.intro .scene *{animation-play-state:paused}
   .si .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
   .si .ft span{font-weight:700;white-space:nowrap}
   .si.pick{outline:2px solid var(--red)}
+  .ctip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+  .ctip>div{background:var(--soft,#f2f4f6);border-radius:18px;padding:16px 18px}.ctip b{font-size:14px;color:var(--red)}.ctip p{font-size:14px;margin-top:6px;line-height:1.55}
+  .ctips{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--sub)}.ctips li+li{margin-top:2px}
+  @media(max-width:760px){.ctip{grid-template-columns:1fr}}
   .bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px;align-items:center}
   .bld .opts{display:grid;gap:12px}.bld .opts small{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
   .sel{min-height:48px;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}
@@ -635,6 +639,16 @@ body.intro .scene *{animation-play-state:paused}
   .cup small{color:#8b95a1;font-size:13px}.cup b{display:block;font-size:clamp(26px,4vw,34px);line-height:1.3;margin:10px 0}.cup p{color:#6b7684;font-size:14px}
   @media(max-width:700px){.bld{grid-template-columns:1fr}}
   </style>
+  <div class="sec" id="chain">
+    <header><h2>어디에나 있는 체인점</h2><p class="sub">맛집을 못 찾았을 때 실패 없는 선택. 메뉴와 가격이 전국 어디서나 비슷하고, 대부분 쇼핑몰 식당가에 있다.</p></header>
+    <div class="ctip">
+      <div><b>줄서기</b><p>인기 체인은 다중뎬핑·메이투안이나 가게 미니프로그램에서 원격 줄서기(排队取号)가 된다. 가는 길에 미리 번호표 받기.</p></div>
+      <div><b>반 접시</b><p>훠궈·꼬치집은 半份(반 접시)이나 小份(작은 접시)이 있는 곳이 많아 둘이서도 여러 가지 시키기 좋다.</p></div>
+      <div><b>맵기</b><p>不辣(안 맵게) · 微辣(조금 맵게) · 中辣(보통). 쓰촨·충칭 계열은 微辣도 한국 기준 꽤 맵다.</p></div>
+    </div>
+    <div class="fl" id="chF" style="margin:18px 0 14px"></div>
+    <div class="rlist" id="chList"></div>
+  </div>
   <div class="sec" id="order">
     <header><h2>주문 방법</h2><p class="sub">중국은 카페·식당 대부분이 QR 주문. 처음 한 번만 익히면 어디서든 똑같다.</p></header>
     <div class="qro">
@@ -883,7 +897,7 @@ $('#spd').addEventListener('input',e=>{rate=+e.target.value;$('#spdV').textConte
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 
 /* ---------- 라우팅 ---------- */
-const SUBS={home:[],tools:[['sim','앱 연습'],['airport','공항 택시'],['transit','지하철·고속철'],['power','보조배터리'],['show','보여주기 카드'],['talk','발음'],['fx','환율'],['sos','긴급']],food:[['restaurants','맛집'],['order','주문 방법'],['snack','간식·음료'],['dict','한자 사전']],map:[],prep:[['check','체크리스트'],['holiday','연휴 피하기'],['test','성향 테스트'],['plan','일정']],culture:[['articles','해설'],['shock','문화 충격'],['cquiz','퀴즈']]};
+const SUBS={home:[],tools:[['sim','앱 연습'],['airport','공항 택시'],['transit','지하철·고속철'],['power','보조배터리'],['show','보여주기 카드'],['talk','발음'],['fx','환율'],['sos','긴급']],food:[['restaurants','맛집'],['chain','체인점'],['order','주문 방법'],['snack','간식·음료'],['dict','한자 사전']],map:[],prep:[['check','체크리스트'],['holiday','연휴 피하기'],['test','성향 테스트'],['plan','일정']],culture:[['articles','해설'],['shock','문화 충격'],['cquiz','퀴즈']]};
 const views=Object.keys(SUBS);
 function route(){const h=location.hash.slice(1)||'home';let v,sub;
   if(SUBS[h]){v=h;sub=SUBS[h][0]?SUBS[h][0][0]:null}else{v=views.find(k=>SUBS[k].some(x=>x[0]===h))||'home';sub=v==='home'?null:h}
@@ -1266,7 +1280,7 @@ function dictR(){const q=$('#dq').value.trim().toLowerCase();const n=s=>s.normal
 $('#dq').addEventListener('input',dictR);
 
 /* ---------- 지도 ---------- */
-function amapView(r){return `https://uri.amap.com/search?keyword=${encodeURIComponent(r.q||r.zh)}&city=${encodeURIComponent(CZH[r.c])}&callnative=1`}
+function amapView(r){return `https://uri.amap.com/search?keyword=${encodeURIComponent(r.q||r.zh)}${r.c?'&city='+encodeURIComponent(CZH[r.c]):''}&callnative=1`}
 let mapCity='bj',mapSel=null;
 const mObs=new ResizeObserver(()=>{if($('#v-map').classList.contains('on'))drawMap()});mObs.observe($('#mBox'));
 function drawMap(){const s=$('#mSvg'),Wd=$('#mBox').clientWidth,H=$('#mBox').clientHeight;if(!Wd)return;
@@ -1488,18 +1502,55 @@ $('#qw').addEventListener('click',e=>{const a=e.target.closest('a[href="#restaur
 
 /* ---------- 고덕지도 연결 ---------- */
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/i.test(UA);
-function amapApp(r){const kw=encodeURIComponent((r.q||r.zh)+' '+CZH[r.c]);
+function amapApp(r){const kw=encodeURIComponent((r.q||r.zh)+(r.c?' '+CZH[r.c]:''));
   if(isIOS)return `iosamap://poi?sourceApplication=tapchina&name=${kw}&dev=0`;
   if(isAnd)return `androidamap://poi?sourceApplication=tapchina&keywords=${kw}&dev=0`;
   return amapView(r)}
 let amCur=null;
-function openAmap(id){const r=R.find(x=>x.id===id);if(!r)return;amCur=r;
-  $('#amT').textContent=r.ko;$('#amZ').textContent=r.zh+' · '+CZH[r.c];
+function openAmap(id){const r=typeof id==='object'?id:R.find(x=>x.id===id);if(!r)return;amCur=r;
+  $('#amT').textContent=r.ko;$('#amZ').textContent=r.zh+' · '+(r.c?CZH[r.c]:'내 주변 지점');
   $('#amApp').href=amapApp(r);$('#amWeb').href=amapView(r);$('#amCopy').textContent='가게 이름 복사 (앱 검색창에 붙여넣기)';
   $('#amApp').style.display=(isIOS||isAnd)?'':'none';$('#amapSheet').classList.add('on')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-amap]');if(b){e.preventDefault();openAmap(b.dataset.amap)}});
 $('#amX').addEventListener('click',()=>$('#amapSheet').classList.remove('on'));
 $('#amapSheet').addEventListener('click',e=>{if(e.target.id==='amapSheet')$('#amapSheet').classList.remove('on')});
+
+const CHC=[['all','전체'],['hot','훠궈'],['bbq','꼬치·구이'],['meal','중식 한 끼'],['noodle','면·만두·마라탕'],['fast','패스트푸드']];
+const CH=[
+{k:'hot',ko:'하이디라오',zh:'海底捞火锅',q:'海底捞',p:110,s:2,m:[['番茄锅','토마토 탕'],['虾滑','새우 완자'],['捞面','수타면 (국수 쇼)']],t:['탕을 칸으로 나눠 매운 탕·안 매운 탕을 같이 고를 수 있다','늦게까지 여는 지점이 많고 직원이 국수를 뽑는 쇼가 유명','한국에도 지점이 있어 처음 먹는 훠궈로 무난']},
+{k:'hot',ko:'샤오룽칸',zh:'小龙坎火锅',q:'小龙坎火锅',p:100,s:3,m:[['毛肚','천엽'],['鸭肠','오리 창자'],['冰粉','흑설탕 젤리']],t:['청두식 소기름 훠궈','微辣(조금 맵게)도 한국인에겐 꽤 맵다. 원앙탕(鸳鸯锅)으로 반반 추천']},
+{k:'hot',ko:'바누 마오두 훠궈',zh:'巴奴毛肚火锅',q:'巴奴毛肚火锅',p:130,s:2,m:[['毛肚','천엽'],['菌汤锅','버섯 탕'],['野山椒牛肉','고추 소고기']],t:['천엽(毛肚)이 간판 메뉴','버섯 탕이 순해서 매운 걸 못 먹는 사람과 가기 좋다']},
+{k:'hot',ko:'샤부샤부',zh:'呷哺呷哺',q:'呷哺呷哺',p:70,s:0,m:[['肥牛','소고기'],['麻酱','참깨 소스'],['套餐','1인 세트']],t:['1인 냄비라 혼밥하기 좋다','쇼핑몰·역 근처에 많다']},
+{k:'bbq',ko:'헌지우이치엔',zh:'很久以前羊肉串',q:'很久以前羊肉串',p:120,s:1,m:[['呼伦贝尔羊肉串','양꼬치'],['烤笋尖','죽순구이'],['海拉尔雪糕','우유 아이스크림']],t:['테이블 화로에서 꼬치가 돌아가며 구워지고 직원이 같이 봐 준다','양꼬치는 1인 한 다스(12꼬치)가 기본, 모자라면 반 다스 추가','이마에 붙이는 쿨링 패치를 주는데, 이걸 붙이고 찍는 인증샷이 한국인 사이에서 유행','대기가 길어 위챗 공식 계정으로 미리 줄서기']},
+{k:'bbq',ko:'펑마오 꼬치',zh:'丰茂烤串',q:'丰茂烤串',p:80,s:1,m:[['羊肉串','양꼬치'],['牛肉串','소고기 꼬치'],['冷面','냉면']],t:['옌지에서 시작한 꼬치 체인','꼬치가 자동으로 돌아가는 화로라 굽기 편하다']},
+{k:'meal',ko:'시베이',zh:'西贝莜面村',q:'西贝莜面村',p:100,s:0,m:[['莜面鱼鱼','귀리 수제비면'],['牛大骨','소 뼈찜'],['黄米凉糕','기장 찹쌀떡']],t:['서북 지방 요리 체인','맵지 않고 깔끔해서 실패가 적다']},
+{k:'meal',ko:'타이얼 쏸차이위',zh:'太二酸菜鱼',q:'太二酸菜鱼',p:74,s:2,m:[['老坛子酸菜鱼','절인 갓 생선탕'],['米饭','밥']],t:['새콤한 절인 갓(酸菜)에 생선을 끓인 탕 하나가 전부','4명 넘는 일행은 안 받는 규칙이 있다']},
+{k:'meal',ko:'와이포자',zh:'外婆家',q:'外婆家',p:70,s:0,m:[['外婆茶香鸡','차향 닭구이'],['麻婆豆腐','마파두부'],['龙井虾仁','룽징차 새우볶음']],t:['항저우 요리 체인','한 접시 가격이 싸서 여러 개 시켜 나눠 먹기 좋다']},
+{k:'meal',ko:'페이다추 고추볶음',zh:'费大厨辣椒炒肉',q:'费大厨辣椒炒肉',p:80,s:2,m:[['辣椒炒肉','고추 돼지고기볶음'],['米饭','밥']],t:['후난 요리 체인','대표 메뉴 하나에 밥만 시켜도 한 끼']},
+{k:'meal',ko:'뎬두더 딤섬',zh:'点都德',q:'点都德',p:90,s:0,m:[['虾饺','새우 딤섬'],['流沙包','커스터드 찐빵'],['红米肠','바삭 새우 창펀']],t:['광둥식 딤섬 체인','광저우 말고 다른 도시에도 지점이 있다']},
+{k:'noodle',ko:'시자더 물만두',zh:'喜家德虾仁水饺',q:'喜家德',p:35,s:0,m:[['虾仁三鲜水饺','새우 물만두'],['小菜','곁들이 반찬']],t:['길쭉한 일자 모양 물만두','혼자 가볍게 먹기 좋다']},
+{k:'noodle',ko:'양궈푸 마라탕',zh:'杨国福麻辣烫',q:'杨国福麻辣烫',p:30,s:1,m:[['麻辣烫','마라탕'],['麻酱','참깨 소스']],t:['재료를 직접 담아 무게로 계산하는 방식','맵기를 不辣(안 맵게)로도 고를 수 있다']},
+{k:'noodle',ko:'허푸 라오몐',zh:'和府捞面',q:'和府捞面',p:40,s:0,m:[['草本汤面','진한 국물 국수'],['小菜','곁들이 반찬']],t:['쇼핑몰마다 보이는 국숫집','맵지 않은 국물이라 무난']},
+{k:'noodle',ko:'위젠 샤오몐',zh:'遇见小面',q:'遇见小面',p:30,s:2,m:[['重庆小面','충칭식 매운 국수'],['豌杂面','완두 고기 국수']],t:['충칭식 국수를 쇼핑몰에서','맵기 조절 가능']},
+{k:'noodle',ko:'위안지 완탕',zh:'袁记云饺',q:'袁记云饺',p:30,s:0,m:[['鲜虾云吞','새우 완탕'],['煎饺','군만두']],t:['광둥식 완탕·만두 체인','가볍게 한 끼']},
+{k:'fast',ko:'라오샹지',zh:'老乡鸡',q:'老乡鸡',p:30,s:0,m:[['肥西老母鸡汤','닭곰탕'],['农家小炒肉','고추 돼지고기볶음'],['米饭','밥']],t:['닭탕이 간판인 중국식 패스트푸드','빠르고 싸서 이동 중 한 끼로 좋다']},
+{k:'fast',ko:'KFC 중국',zh:'肯德基',q:'肯德基',p:35,s:0,m:[['油条','꽈배기'],['皮蛋瘦肉粥','피단 고기죽'],['蛋挞','에그타르트']],t:['아침엔 죽·꽈배기 같은 중국식 메뉴가 나온다','미니프로그램으로 주문하고 픽업']},
+{k:'fast',ko:'타스팅 중국식 버거',zh:'塔斯汀',q:'塔斯汀',p:25,s:0,m:[['中国汉堡','중국식 빵 버거'],['薯条','감자튀김']],t:['직접 민 중국식 빵으로 만든 버거 체인']}
+];
+let chK='all';
+function chR(){
+  $('#chF').innerHTML=CHC.map(([k,v])=>`<button class="chip" data-chk="${k}" aria-pressed="${k===chK}">${v}</button>`).join('');
+  $('#chList').innerHTML=CH.map((c,i)=>[c,i]).filter(([c])=>chK==='all'||c.k===chK).map(([c,i])=>`<article class="rc">
+   <div class="hd"><div><h3>${c.ko}</h3><p class="ko zh">${c.zh}</p></div></div>
+   <div class="meta"><span>${CHC.find(x=>x[0]===c.k)[1]}</span><span>1인 약 ¥${c.p}</span><span class="${c.s?'hot':''}">${c.s?'辣'.repeat(Math.min(c.s,3))+' '+SP[spiceLv(c.s)]:'안 매움'}</span></div>
+   <div class="menus">${c.m.map(([z,k])=>`<button class="mn" data-order="${z}" data-ko="${k}"><b>${k}</b><span class="zh">${z}</span></button>`).join('')}</div>
+   <ul class="ctips">${c.t.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="acts"><button class="btn sm" data-chmap="${i}">고덕지도에서 가까운 지점 찾기</button></div></article>`).join('')}
+$('#chain').addEventListener('click',e=>{
+  const f=e.target.closest('[data-chk]');if(f){chK=f.dataset.chk;chR();return}
+  const o=e.target.closest('[data-order]');if(o){openFull({zh:`请给我来一份${o.dataset.order}`,ko:`${o.dataset.ko} 하나 주세요`});return}
+  const m=e.target.closest('[data-chmap]');if(m){const c=CH[+m.dataset.chmap];openAmap({ko:c.ko,zh:c.zh,q:c.q,c:''})}});
+chR();
 $('#amApp').addEventListener('click',()=>{const t=setTimeout(()=>{$('#amCopy').textContent='앱이 안 열렸다면 → 이름 복사 후 검색'},1600);addEventListener('blur',()=>clearTimeout(t),{once:true})});
 $('#amCopy').addEventListener('click',async()=>{if(!amCur)return;const t=amCur.zh;let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(_){}}
