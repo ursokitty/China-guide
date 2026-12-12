@@ -311,7 +311,7 @@ body.intro .scene *{animation-play-state:paused}
 @media(max-width:760px){.air{grid-template-columns:1fr}}
 </style>
 <div class="wrap sec" id="airport">
-  <header><h2>공항에서 택시 타기</h2></header>
+  <header><h2>공항에서 택시 타기</h2><p class="sub">앱으로 부르는 택시와 일반 택시는 타는 곳이 다르다.</p></header>
   <div class="air">
     <div class="signs">
       <div class="sign g"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><div><b class="zh">网约车</b><span>Online Car-hailing · E-hailing</span></div><i>→</i></div>
@@ -355,7 +355,7 @@ body.intro .scene *{animation-play-state:paused}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 </style>
 <div class="wrap sec" id="transit">
-  <header><h2>지하철·고속철 타기</h2></header>
+  <header><h2>지하철·고속철 타기</h2><p class="sub">지하철은 알리페이 교통 QR 하나로, 고속철은 여권이 곧 기차표.</p></header>
   <div class="two">
     <div class="card2">
       <h3>지하철</h3><p class="sub">교통카드 없이 휴대폰 QR로 개찰구 통과</p>
@@ -387,7 +387,7 @@ body.intro .scene *{animation-play-state:paused}
 
 <!-- 보조배터리 대여 -->
 <div class="wrap sec" id="power">
-  <header><h2>보조배터리 대여</h2></header>
+  <header><h2>보조배터리 대여</h2><p class="sub">QR로 빌리고, 다른 가게에 반납해도 된다.</p></header>
   <div class="two">
     <div class="card2">
       <ol class="ast">
@@ -510,7 +510,7 @@ body.intro .scene *{animation-play-state:paused}
 @media(max-width:700px){.fx{grid-template-columns:1fr}.fxout{min-height:0;gap:14px}}
 </style>
 <div class="wrap sec" id="fx">
-  <header><h2>환율·가격 계산기</h2></header>
+  <header><h2>환율·가격 계산기</h2><p class="sub">오늘 환율을 자동으로 불러와 계산. 머릿속으로는 <b>위안 × 200</b>.</p></header>
   <div class="fx">
     <div class="box fxin">
       <div class="row" style="margin-bottom:14px"><button class="chip" id="dirB" aria-pressed="false">위안 → 원</button></div>
@@ -646,7 +646,7 @@ body.intro .scene *{animation-play-state:paused}
   @media(max-width:700px){.bld{grid-template-columns:1fr}}
   </style>
   <div class="sec" id="chain">
-    <header><h2>어디에나 있는 체인점</h2></header>
+    <header><h2>어디에나 있는 체인점</h2><p class="sub">메뉴와 가격이 전국 어디서나 비슷하고, 대부분 쇼핑몰 식당가에 있다.</p></header>
     <div class="ctip">
       <div><b>줄서기</b><p>인기 체인은 다중뎬핑·메이투안이나 가게 미니프로그램에서 원격 줄서기(排队取号)가 된다. 가는 길에 미리 번호표 받기.</p></div>
       <div><b>반 접시</b><p>훠궈·꼬치집은 半份(반 접시)이나 小份(작은 접시)이 있는 곳이 많아 둘이서도 여러 가지 시키기 좋다.</p></div>
@@ -671,7 +671,7 @@ body.intro .scene *{animation-play-state:paused}
     </div>
   </div>
   <div class="sec" id="snack">
-    <header><h2>배달·간식·음료 추천</h2></header>
+    <header><h2>배달·간식·음료 추천</h2><p class="sub">메이투안 배달로 어느 도시에서든 시킬 수 있는 체인 위주.</p></header>
     <div class="snk">
       <div class="row"><button class="chip" data-sk="food" aria-pressed="true">간식·배달</button><button class="chip" data-sk="drink" aria-pressed="false">카페 음료</button><span style="flex:1"></span><button class="btn sm pri" id="sRand">아무거나 하나</button></div>
       <div class="fl" id="sMood" style="margin-top:12px"></div>
@@ -693,7 +693,7 @@ body.intro .scene *{animation-play-state:paused}
     <p class="tiny" style="margin-top:8px">2026년 12월 기준, 대략적인 1인·1잔 가격. 메뉴와 가격은 매장·시즌마다 다름.</p>
   </div>
   <div class="sec" id="dict">
-    <header><h2>메뉴판 한자 사전</h2></header>
+    <header><h2>메뉴판 한자 사전</h2><p class="sub">메뉴 이름은 대부분 조리법 + 재료 + 맛의 조합. 이 글자들만 알아도 반은 읽힌다.</p></header>
     <input class="inp" id="dq" placeholder="한자, 병음, 뜻으로 검색 (예: 매운, niu, 鸡)" aria-label="사전 검색">
     <div class="dict" id="dList"></div>
   </div>
@@ -720,6 +720,7 @@ body.intro .scene *{animation-play-state:paused}
 </style>
 <div class="wrap" style="padding-top:36px">
   <h2>맛집 지도</h2>
+  <p class="sub" style="margin-top:6px">중국에서는 구글 지도보다 고덕지도가 정확하다. 가게를 고르고 ‘고덕지도에서 열기’를 누르면 앱으로 연결.</p>
   <div class="row" id="mCity" style="margin-top:18px"></div>
   <div class="mapg">
     <div><div class="row mtog" id="mTog"><a class="btn sm" id="gOpen" target="_blank" rel="noopener" href="#" style="margin-left:auto">구글 지도 앱에서 열기</a></div><div class="mbox" id="mBox"><iframe id="gmap" title="구글 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><svg id="mSvg" aria-hidden="true"></svg><p class="gnote" id="gNote" hidden>이 미리보기 화면에서는 외부 지도를 불러올 수 없어요. 깃허브 사이트에서 열면 구글 지도가 보입니다.</p></div></div>
@@ -760,7 +761,7 @@ body.intro .scene *{animation-play-state:paused}
 </style>
 <div class="wrap">
   <div class="sec" id="check">
-    <header><h2>출국 전 체크리스트</h2></header>
+    <header><h2>출국 전 체크리스트</h2><p class="sub">결제와 인터넷만 해결되면 나머지는 현지에서도 된다.</p></header>
     <div class="ck"><div class="ckg" id="ckList"></div>
       <aside class="pbox"><small style="opacity:.7">준비 진행률</small><b id="ckP">0%</b><div class="bar"><i id="ckBar" style="width:0"></i></div><p id="ckM" style="opacity:.8;font-size:calc(14px*var(--fs,1))"></p></aside>
     </div>
@@ -791,7 +792,7 @@ body.intro .scene *{animation-play-state:paused}
   @media(max-width:600px){.hr{grid-template-columns:1fr auto;gap:4px 10px}.hr .d{grid-column:1/-1;grid-row:2}.yr div{height:36px;font-size:calc(10px*var(--fs,1))}}
   </style>
   <div class="sec" id="holiday">
-    <header><h2>2027 중국 연휴 피하기</h2></header>
+    <header><h2>2027 중국 연휴 피하기</h2><p class="sub">연휴엔 기차표·숙소·관광지가 전부 붐빈다. 날짜가 겹치면 일정을 앞뒤로 옮기기.</p></header>
     <div class="yr" id="yr" aria-hidden="true"></div>
     <div class="hol" id="hol"></div>
     <div class="box" style="margin-top:12px"><b>调休(조정 근무)라는 중국식 제도</b><p class="sub" style="margin-top:6px">연휴를 길게 붙이려고 앞뒤 주말에 출근하는 날을 만든다. 예를 들어 2027년 국경절 연휴 7일을 위해 9월 26일(일)과 10월 9일(토)은 출근일. 그래서 연휴 직전·직후 주말도 이동 인파가 많다.</p></div>
@@ -803,7 +804,7 @@ body.intro .scene *{animation-play-state:paused}
   </div>
 
   <div class="sec" id="plan">
-    <header><h2>일정 플래너</h2></header>
+    <header><h2>일정 플래너</h2><p class="sub">저장한 맛집을 바로 일정에 불러올 수 있다.</p></header>
     <div class="row" style="margin-bottom:12px"><button class="btn sm" id="addDay">날짜 추가</button><button class="btn sm" id="clrPlan">전체 비우기</button></div>
     <div class="plan" id="planList"></div>
   </div>
