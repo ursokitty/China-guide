@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
-<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('cn1-theme'))}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<script>(function(){var t=null;try{t=sessionStorage.getItem('cn1-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="탭 차이나">
@@ -281,6 +281,24 @@ body.intro .scene *{animation-play-state:paused}
 .s-qr svg{display:block;width:100%}.s-amt{font-size:calc(40px*var(--fs,1));font-weight:800;padding:8px 2px;border-bottom:2px solid #eceef1}
 .s-bar{display:flex;gap:2px;height:54px;padding:0 8px}.s-bar i{flex:1;background:#111}.s-bar i:nth-child(3n){flex:2}.s-bar i:nth-child(4n){background:#fff}
 .s-code{font-size:calc(28px*var(--fs,1));font-weight:800;letter-spacing:.1em;text-align:center;padding:18px;background:#f2f4f6;border-radius:14px}
+/* 야간 모드: 사이트 속 휴대폰 화면 */
+:root[data-theme=dark] .phone{background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 0 0 1px #2a2f45}
+:root[data-theme=dark] .phone .scr,:root[data-theme=dark] .hp .scr{background:#0e0f13;color:#f2f3f5}
+:root[data-theme=dark] .hbar,:root[data-theme=dark] .happ{color:#f2f3f5}:root[data-theme=dark] .hbi i{background:#f2f3f5}
+:root[data-theme=dark] .scene{background:#2a1a1e;filter:brightness(.7) saturate(1.15)}
+:root[data-theme=dark] .htab{border-color:#24262e;color:#8a8f9c}:root[data-theme=dark] .htab i{background:#2a2c35}
+:root[data-theme=dark] .fc{background:#1b1d24;color:#f2f3f5}
+:root[data-theme=dark] .s-in{background:#1b1d24;color:#7d8392}
+:root[data-theme=dark] .s-it{background:#16181e;border-color:#2a2d36;color:#f2f3f5}
+:root[data-theme=dark] .s-it small,:root[data-theme=dark] .sbody [style*="#8b95a1"]{color:#8a8f9c!important}
+:root[data-theme=dark] .s-go,:root[data-theme=dark] .s-q button,:root[data-theme=dark] .s-tog.on{background:#f2f3f5;color:#111}
+:root[data-theme=dark] .s-go.hl{background:var(--red);color:#fff}
+:root[data-theme=dark] .s-map{background:linear-gradient(90deg,#20232b 1px,transparent 1px) 0 0/22px 22px,linear-gradient(#20232b 1px,transparent 1px) 0 0/22px 22px,#15171c}
+:root[data-theme=dark] .s-tag{background:#3a1715}
+:root[data-theme=dark] .s-tog{background:#16181e;border-color:#2a2d36;color:#f2f3f5}
+:root[data-theme=dark] .s-ic{color:#f2f3f5}:root[data-theme=dark] .s-grid{background:#1677ff1f}
+:root[data-theme=dark] .s-amt{border-color:#2a2d36}
+:root[data-theme=dark] .s-code{background:#1b1d24}
 .guide{background:var(--fill);border-radius:24px;padding:24px}
 .guide .stp{font-size:calc(13px*var(--fs,1));font-weight:700;color:var(--red)}
 .guide h3{margin:6px 0 10px;font-size:calc(22px*var(--fs,1))}
@@ -928,10 +946,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem('cn1-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cn1-'+k,JSON.stringify(v))}catch(e){}}};
 (function(){const b=document.getElementById('thm'),m=document.querySelector('meta[name=theme-color]');
- function set(t,save){document.documentElement.dataset.theme=t;b.setAttribute('aria-label',t==='dark'?'주간 모드로 바꾸기':'야간 모드로 바꾸기');if(m)m.content=t==='dark'?'#0b1022':'#ffffff';if(save)LS.set('theme',t)}
+ function set(t,save){document.documentElement.dataset.theme=t;b.setAttribute('aria-label',t==='dark'?'주간 모드로 바꾸기':'야간 모드로 바꾸기');if(m)m.content=t==='dark'?'#0b1022':'#ffffff';if(save)try{sessionStorage.setItem('cn1-theme',t)}catch(e){}}
  set(document.documentElement.dataset.theme||'light',false);
  b.addEventListener('click',()=>set(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
- matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(!LS.get('theme',null))set(e.matches?'dark':'light',false)});})();
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let m=null;try{m=sessionStorage.getItem('cn1-theme')}catch(_){}if(!m)set(e.matches?'dark':'light',false)});
+ try{localStorage.removeItem('cn1-theme')}catch(e){}})();
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const spk='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
 
