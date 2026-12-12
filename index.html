@@ -149,7 +149,8 @@ body.intro .lt,body.intro .lt svg{animation-play-state:paused}
 .bt{color:var(--red);position:relative;display:inline-block;isolation:isolate}
 .bt::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:.34em;background:#e0352b30;border-radius:8px;z-index:-1;transform:scaleX(0);transform-origin:left;animation:btHl .8s .6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes btHl{to{transform:scaleX(1)}}
-body.intro .bt::after,body.intro .bt .tap,body.intro @media(prefers-reduced-motion:reduce){.bt::after{animation:none;transform:none}}
+body.intro .bt::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.bt::after{animation:none;transform:none}}
 .hero h1{font-size:clamp(calc(34px*var(--fs,1)),5.4vw,52px);font-weight:800}
 .hero p{margin-top:16px;font-size:calc(17px*var(--fs,1));color:var(--sub);max-width:30em}
 .hero .row{margin-top:24px}
