@@ -319,8 +319,10 @@ body.intro .scene *{animation-play-state:paused}
       <p>미터기 택시 승강장. 줄 서서 순서대로 타고, 도착하면 미터 요금 결제.</p>
       <div class="box" style="margin-top:6px">
         <h3>내 뒷번호 카드</h3>
-        <p class="sub" style="font-size:14px;margin-top:4px">탑승하면 기사가 거의 항상 묻는 “手机尾号多少?” 대비. 호출한 번호 뒷자리 4개.</p>
-        <form class="tail" id="tailF"><input class="inp" id="tailN" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="예: 5678" aria-label="휴대폰 번호 뒷자리 4개" required><button class="btn pri">카드 띄우기</button></form>
+        <p class="sub" style="font-size:14px;margin-top:4px">택시에 타면 기사가 거의 항상 “手机尾号多少?(휴대폰 뒷번호가 뭐예요?)”라고 묻는다. 디디 등 택시 앱에 가입한 <b>내 휴대폰 번호의 마지막 4자리</b>를 적어 두면 바로 보여줄 수 있다.</p>
+        <label for="tailN" style="display:block;font-size:14px;font-weight:700;margin-top:14px">내 휴대폰 번호 마지막 4자리</label>
+        <p class="tiny" style="margin:2px 0 -4px">예: 010-1234-<b>5678</b>이면 5678</p>
+        <form class="tail" id="tailF"><input class="inp" id="tailN" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="5678" aria-label="내 휴대폰 번호 마지막 4자리" required><button class="btn pri">카드 띄우기</button></form>
       </div>
     </div>
     <div>
