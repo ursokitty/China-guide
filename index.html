@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
+<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('cn1-theme'))}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="탭 차이나">
@@ -19,7 +20,7 @@
    PICTURE 히어로의 폰: 기사에게 내미는 보여주기 카드
    COLOUR 흰 바탕 + 회색 면 + 중국 홍색 한 가지. 밤에는 같은 구성의 먹색
    TYPE/LAYOUT Pretendard 네 단계 크기, 상단 탭 + 화면 단위 전환, 600px 아래 한 줄 쌓기 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111114);--ink:light-dark(#191f28,#f2f3f5);--sub:light-dark(#6b7684,#9aa0aa);--line:light-dark(#e5e8eb,#2a2b31);--fill:light-dark(#f2f4f6,#1c1d22);--card:light-dark(#fff,#18191d);--red:#e0352b;--redbg:light-dark(#fdeceb,#3a1715);--ok:light-dark(#1b8f5a,#4cc38a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1022);--ink:light-dark(#191f28,#f2f3f5);--sub:light-dark(#6b7684,#9aa6c2);--line:light-dark(#e5e8eb,#232c4a);--fill:light-dark(#f2f4f6,#172040);--card:light-dark(#fff,#121a33);--red:#e0352b;--redbg:light-dark(#fdeceb,#3a1715);--ok:light-dark(#1b8f5a,#4cc38a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fs,1))/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
@@ -118,17 +119,37 @@ document.getElementById('iskip').addEventListener('click',end);I.addEventListene
   <div class="nav" id="nav">
     <a href="#home">홈</a><a href="#tools"><span class="l">실전 도구</span><span class="s">도구</span></a><a href="#food">맛집</a><a href="#map">지도</a><a href="#prep"><span class="l">여행 준비</span><span class="s">준비</span></a><a href="#culture"><span class="l">사회문화</span><span class="s">문화</span></a>
   </div>
+  <button class="thm" id="thm" type="button" aria-label="야간 모드 켜기"><svg class="mo" viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="su" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
 </div></nav>
 
 <!-- ================= 실전 도구 ================= -->
 <main>
 <section class="view" id="v-home">
-<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i><b class="stars"></b><b class="stars s2"></b></div>
 <div class="lanterns" id="lanterns" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="lant" viewBox="0 0 30 40"><path d="M6 3 Q15 0 24 3 L27 31 Q15 35 3 31Z" fill="currentColor"/><path d="M8 7 Q15 5 22 7 L24 28 Q15 31 6 28Z" fill="#fff" opacity=".22"/><rect x="12" y="34" width="6" height="4" rx="2" fill="currentColor" opacity=".7"/></symbol>
 </defs></svg>
 <style>
+.thm{flex:none;width:38px;height:38px;border-radius:12px;border:0;background:transparent;color:var(--sub);display:grid;place-items:center;cursor:pointer}
+.thm:hover{background:var(--fill);color:var(--ink)}
+.thm .su{display:none}:root[data-theme=dark] .thm .mo{display:none}:root[data-theme=dark] .thm .su{display:block}
+@media(max-width:600px){.thm{width:32px;height:32px;margin-left:-4px}.nav a{padding:8px 7px}}
+.stars{display:none;position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent;box-shadow:663px 154px 0 1px rgba(255,255,255,0.9),98px 74px 0 0px rgba(255,255,255,0.7),1193px 59px 0 0px rgba(255,255,255,0.5),176px 444px 0 1px rgba(255,255,255,0.5),492px 92px 0 1px rgba(255,255,255,0.5),1158px 126px 0 0px rgba(255,255,255,0.9),1284px 596px 0 0px rgba(255,255,255,0.9),1199px 406px 0 0px rgba(255,255,255,0.5),95px 570px 0 0px rgba(255,255,255,0.7),858px 147px 0 0px rgba(255,255,255,0.9),631px 573px 0 0px rgba(255,255,255,0.5),1191px 584px 0 0px rgba(255,255,255,0.7),199px 560px 0 0px rgba(255,255,255,0.9),122px 633px 0 0px rgba(255,255,255,0.7),1393px 544px 0 1px rgba(255,255,255,0.7),953px 599px 0 1px rgba(255,255,255,0.7),613px 254px 0 0px rgba(255,255,255,0.9),1597px 249px 0 0px rgba(255,255,255,0.9),614px 537px 0 1px rgba(255,255,255,0.7),1493px 459px 0 0.5px rgba(255,255,255,0.9),149px 120px 0 1px rgba(255,255,255,0.5),1550px 350px 0 0px rgba(255,255,255,0.7),863px 40px 0 0px rgba(255,255,255,0.9),1173px 808px 0 0.5px rgba(255,255,255,0.7),1423px 358px 0 1px rgba(255,255,255,0.9),934px 70px 0 0px rgba(255,255,255,0.7),970px 713px 0 0px rgba(255,255,255,0.5),1497px 718px 0 0.5px rgba(255,255,255,0.9),1183px 697px 0 1px rgba(255,255,255,0.7),1467px 395px 0 0.5px rgba(255,255,255,0.5),945px 363px 0 0px rgba(255,255,255,0.9),239px 505px 0 0px rgba(255,255,255,0.5),1573px 294px 0 0px rgba(255,255,255,0.9),507px 407px 0 1px rgba(255,255,255,0.7),165px 170px 0 1px rgba(255,255,255,0.7),1125px 284px 0 0px rgba(255,255,255,0.7),1126px 285px 0 1px rgba(255,255,255,0.7),1398px 389px 0 0px rgba(255,255,255,0.5),169px 180px 0 0px rgba(255,255,255,0.5),1348px 238px 0 0px rgba(255,255,255,0.7),1206px 186px 0 0.5px rgba(255,255,255,0.7),8px 149px 0 1px rgba(255,255,255,0.9),756px 624px 0 0.5px rgba(255,255,255,0.5),1414px 879px 0 0px rgba(255,255,255,0.7),1597px 895px 0 1px rgba(255,255,255,0.7),817px 403px 0 0px rgba(255,255,255,0.7),1299px 410px 0 0px rgba(255,255,255,0.5),137px 213px 0 1px rgba(255,255,255,0.5),225px 348px 0 0px rgba(255,255,255,0.5),0px 580px 0 0px rgba(255,255,255,0.9),207px 372px 0 0px rgba(255,255,255,0.5),425px 628px 0 1px rgba(255,255,255,0.5),1299px 258px 0 0.5px rgba(255,255,255,0.9),745px 485px 0 0px rgba(255,255,255,0.5),999px 477px 0 1px rgba(255,255,255,0.7),638px 87px 0 0px rgba(255,255,255,0.5),1535px 350px 0 0.5px rgba(255,255,255,0.7),1417px 165px 0 0px rgba(255,255,255,0.5),1081px 370px 0 0px rgba(255,255,255,0.9),1112px 27px 0 0.5px rgba(255,255,255,0.9),186px 712px 0 0.5px rgba(255,255,255,0.9),751px 171px 0 0.5px rgba(255,255,255,0.5),1090px 554px 0 0.5px rgba(255,255,255,0.9),456px 627px 0 0px rgba(255,255,255,0.5),820px 757px 0 0px rgba(255,255,255,0.5),1060px 504px 0 0.5px rgba(255,255,255,0.9),59px 28px 0 0.5px rgba(255,255,255,0.7),530px 198px 0 0.5px rgba(255,255,255,0.7),1480px 357px 0 0.5px rgba(255,255,255,0.5),451px 104px 0 0px rgba(255,255,255,0.7);animation:tw 4s ease-in-out infinite alternate}
+.stars.s2{box-shadow:402px 345px 0 0px rgba(255,255,255,0.7),1278px 624px 0 0px rgba(255,255,255,0.7),1337px 352px 0 0px rgba(255,255,255,0.9),245px 397px 0 0px rgba(255,255,255,0.7),365px 444px 0 0.5px rgba(255,255,255,0.5),1478px 405px 0 1px rgba(255,255,255,0.7),1522px 86px 0 0px rgba(255,255,255,0.5),260px 28px 0 0px rgba(255,255,255,0.9),953px 825px 0 0px rgba(255,255,255,0.9),1220px 485px 0 0.5px rgba(255,255,255,0.5),1123px 561px 0 0px rgba(255,255,255,0.5),29px 818px 0 0px rgba(255,255,255,0.9),1534px 142px 0 1px rgba(255,255,255,0.5),432px 28px 0 0.5px rgba(255,255,255,0.5),599px 513px 0 0px rgba(255,255,255,0.9),667px 265px 0 1px rgba(255,255,255,0.5),124px 757px 0 0.5px rgba(255,255,255,0.7),1356px 597px 0 1px rgba(255,255,255,0.9),267px 544px 0 0px rgba(255,255,255,0.9),1045px 19px 0 1px rgba(255,255,255,0.5),1246px 4px 0 0px rgba(255,255,255,0.5),289px 484px 0 0px rgba(255,255,255,0.9),126px 333px 0 1px rgba(255,255,255,0.5),1147px 58px 0 0px rgba(255,255,255,0.5),567px 43px 0 0px rgba(255,255,255,0.9),926px 575px 0 0px rgba(255,255,255,0.5),907px 333px 0 0px rgba(255,255,255,0.9),567px 463px 0 1px rgba(255,255,255,0.9),507px 715px 0 0.5px rgba(255,255,255,0.9),414px 860px 0 1px rgba(255,255,255,0.5),853px 124px 0 1px rgba(255,255,255,0.7),647px 74px 0 0px rgba(255,255,255,0.7),149px 217px 0 0.5px rgba(255,255,255,0.5),1591px 158px 0 0.5px rgba(255,255,255,0.5),518px 140px 0 1px rgba(255,255,255,0.5),1529px 96px 0 1px rgba(255,255,255,0.7),333px 683px 0 0px rgba(255,255,255,0.5),1446px 441px 0 1px rgba(255,255,255,0.7),862px 200px 0 0.5px rgba(255,255,255,0.7),188px 739px 0 0.5px rgba(255,255,255,0.5),692px 567px 0 1px rgba(255,255,255,0.7),1440px 18px 0 1px rgba(255,255,255,0.7),1059px 638px 0 0.5px rgba(255,255,255,0.9),131px 115px 0 0px rgba(255,255,255,0.5),172px 271px 0 0.5px rgba(255,255,255,0.5);animation-duration:6s;animation-delay:-3s}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+:root[data-theme=dark] .glow{background:linear-gradient(180deg,#070b1f 0%,#0b1433 45%,#101c45 100%)}
+:root[data-theme=dark] .glow .stars{display:block}
+:root[data-theme=dark] .lt svg{color:#ff9f45;filter:drop-shadow(0 0 10px #ff8a3daa)}
+:root[data-theme=dark] .glow i{opacity:.5}
+:root[data-theme=dark] .glow i:nth-child(1){background:#1d3fbf}
+:root[data-theme=dark] .glow i:nth-child(2){background:#2c6be0}
+:root[data-theme=dark] .glow i:nth-child(3){background:#4b3fb8}
+:root[data-theme=dark] #v-home .tile,:root[data-theme=dark] #v-home .qw>*{background:color-mix(in srgb,#0f1a3d 70%,transparent);border-color:#ffffff14}
+:root[data-theme=dark] #v-home .hero .btn:not(.pri){background:#ffffff14;color:#eef2ff}
+:root[data-theme=dark] .bt{color:#ff6a5f}:root[data-theme=dark] .bt::after{background:#4f7dff40}
+:root[data-theme=dark] .top{background:color-mix(in srgb,#0a1028 80%,transparent);border-color:#ffffff12}
+@media(prefers-reduced-motion:reduce){.stars{animation:none}}
 #v-home{position:relative;isolation:isolate}
 #v-home .hero .btn:not(.pri){background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .glow{position:absolute;left:0;right:0;top:-64px;height:860px;z-index:-1;overflow:hidden;pointer-events:none;background:light-dark(#fff6f4,#1a1314);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
@@ -906,6 +927,11 @@ body.intro .scene *{animation-play-state:paused}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem('cn1-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cn1-'+k,JSON.stringify(v))}catch(e){}}};
+(function(){const b=document.getElementById('thm'),m=document.querySelector('meta[name=theme-color]');
+ function set(t,save){document.documentElement.dataset.theme=t;b.setAttribute('aria-label',t==='dark'?'주간 모드로 바꾸기':'야간 모드로 바꾸기');if(m)m.content=t==='dark'?'#0b1022':'#ffffff';if(save)LS.set('theme',t)}
+ set(document.documentElement.dataset.theme||'light',false);
+ b.addEventListener('click',()=>set(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(!LS.get('theme',null))set(e.matches?'dark':'light',false)});})();
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const spk='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
 
